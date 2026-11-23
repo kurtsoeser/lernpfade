@@ -718,71 +718,71 @@ var finalQuizData = [
       'immer Wurzeln'
     ],
     correct: 1,
-    explain: 'a^n = a\u00b7a\u00b7\u2026\u00b7a (n Faktoren).'
+    explain: '\\(a^{n}=a\\cdot a\\cdot\\ldots\\cdot a\\) (n Faktoren).'
   },
   {
-    q: 'a^m \u00b7 a^n = \u2026',
-    opts: ['a^{m\u00b7n}', 'a^{m+n}', 'a^{m-n}', '(a\u00b7a)^{m+n}'],
+    q: '\\(a^{m}\\cdot a^{n}=\\ldots\\)',
+    opts: ['\\(a^{m\\cdot n}\\)', '\\(a^{m+n}\\)', '\\(a^{m-n}\\)', '\\((a\\cdot a)^{m+n}\\)'],
     correct: 1,
-    explain: 'Gleiche Basis: Exponenten addieren.'
+    explain: 'Gleiche Basis: Exponenten addieren, also \\(a^{m}\\cdot a^{n}=a^{m+n}\\).'
   },
   {
-    q: '(a^m)^n = \u2026',
-    opts: ['a^{m+n}', 'a^{m\u00b7n}', 'a^{m/n}', 'm\u00b7n\u00b7a'],
+    q: '\\((a^{m})^{n}=\\ldots\\)',
+    opts: ['\\(a^{m+n}\\)', '\\(a^{m\\cdot n}\\)', '\\(a^{m/n}\\)', '\\(m\\cdot n\\cdot a\\)'],
     correct: 1,
-    explain: 'Potenz einer Potenz: Exponenten multiplizieren.'
+    explain: 'Potenz einer Potenz: Exponenten multiplizieren, also \\((a^{m})^{n}=a^{m\\cdot n}\\).'
   },
   {
-    q: 'a^0 (a \u2260 0) ergibt \u2026',
-    opts: ['0', 'a', '1', 'unendlich'],
+    q: '\\(a^{0}\\) (\\(a\\neq 0\\)) ergibt \u2026',
+    opts: ['0', '\\(a\\)', '1', 'unendlich'],
     correct: 2,
-    explain: 'a^0 = 1.'
+    explain: '\\(a^{0}=1\\).'
   },
   {
-    q: 'a^{-n} = \u2026',
-    opts: ['-a^n', '1/a^n', 'a^{1/n}', 'n/a'],
+    q: '\\(a^{-n}=\\ldots\\)',
+    opts: ['\\(-a^{n}\\)', '\\(\\dfrac{1}{a^{n}}\\)', '\\(a^{1/n}\\)', '\\(\\dfrac{n}{a}\\)'],
     correct: 1,
-    explain: 'Negativer Exponent: Kehrwert der Potenz.'
+    explain: 'Negativer Exponent: Kehrwert der Potenz, also \\(a^{-n}=\\dfrac{1}{a^{n}}\\).'
   },
   {
-    q: 'z^{m/n} entspricht \u2026',
+    q: '\\(z^{m/n}\\) entspricht \u2026',
     opts: [
-      '\\sqrt[m]{z^n}',
-      '\\sqrt[n]{z^m}',
-      'm/n \u00b7 z',
-      'z^{n/m}'
+      '\\(\\sqrt[m]{z^{n}}\\)',
+      '\\(\\sqrt[n]{z^{m}}\\)',
+      '\\(\\dfrac{m}{n}\\cdot z\\)',
+      '\\(z^{n/m}\\)'
     ],
     correct: 1,
-    explain: 'z^{m/n} = n-te Wurzel aus z^m.'
+    explain: '\\(z^{m/n}=\\sqrt[n]{z^{m}}\\): der Nenner wird zum Wurzelexponenten.'
   },
   {
-    q: 'Ein W\u00fcrfelvolumen 216 cm\u00b3 hat die Kante \u2026',
-    opts: ['216 cm', '72 cm', '6 cm', '36 cm'],
+    q: 'Ein W\u00fcrfelvolumen \\(216\\,\\mathrm{cm}^{3}\\) hat die Kante \u2026',
+    opts: ['\\(216\\,\\mathrm{cm}\\)', '\\(72\\,\\mathrm{cm}\\)', '\\(6\\,\\mathrm{cm}\\)', '\\(36\\,\\mathrm{cm}\\)'],
     correct: 2,
-    explain: '216^{1/3} = 6.'
+    explain: '\\(216^{1/3}=6\\).'
   },
   {
-    q: '\\sqrt[3]{u^2} = \u2026',
-    opts: ['u^{3/2}', 'u^{2/3}', '3u^2', 'u^{-2/3}'],
+    q: '\\(\\sqrt[3]{u^{2}}=\\ldots\\)',
+    opts: ['\\(u^{3/2}\\)', '\\(u^{2/3}\\)', '\\(3u^{2}\\)', '\\(u^{-2/3}\\)'],
     correct: 1,
-    explain: 'Wurzelexponent in den Nenner des Bruchexponenten.'
+    explain: 'Der Wurzelexponent wandert in den Nenner: \\(\\sqrt[3]{u^{2}}=u^{2/3}\\).'
   },
   {
-    q: '3\\sqrt{2} + 4\\sqrt{2} = \u2026',
-    opts: ['7\\sqrt{4}', '7\\sqrt{2}', '12\\sqrt{2}', '\\sqrt{14}'],
+    q: '\\(3\\sqrt{2}+4\\sqrt{2}=\\ldots\\)',
+    opts: ['\\(7\\sqrt{4}\\)', '\\(7\\sqrt{2}\\)', '\\(12\\sqrt{2}\\)', '\\(\\sqrt{14}\\)'],
     correct: 1,
-    explain: 'Gleiche Radikanden: Koeffizienten addieren.'
+    explain: 'Gleiche Radikanden: Koeffizienten addieren, also \\(3\\sqrt{2}+4\\sqrt{2}=7\\sqrt{2}\\).'
   },
   {
-    q: 'Aus T/t = (D/d)^{3/2} folgt auch \u2026',
+    q: 'Aus \\(\\dfrac{T}{t}=\\left(\\dfrac{D}{d}\\right)^{3/2}\\) folgt auch \u2026',
     opts: [
-      't/T = (d/D)^{-3/2}',
-      'T/t = \\sqrt{(D/d)^3}',
-      'T/t = (d/D)^{3/2}',
-      'T = t + 1,5'
+      '\\(\\dfrac{t}{T}=\\left(\\dfrac{d}{D}\\right)^{-3/2}\\)',
+      '\\(\\dfrac{T}{t}=\\sqrt{\\left(\\dfrac{D}{d}\\right)^{3}}\\)',
+      '\\(\\dfrac{T}{t}=\\left(\\dfrac{d}{D}\\right)^{3/2}\\)',
+      '\\(T=t+1{,}5\\)'
     ],
     correct: 1,
-    explain: '(D/d)^{3/2} = Wurzel aus (D/d)^3.'
+    explain: '\\(\\left(\\dfrac{D}{d}\\right)^{3/2}=\\sqrt{\\left(\\dfrac{D}{d}\\right)^{3}}\\).'
   }
 ];
 
@@ -891,7 +891,7 @@ function evaluateFinalQuiz() {
     msg = 'Sehr gut! Schau dir die markierten Fragen noch einmal an.';
     badges = '<span class="earned-badge silver">Silber \u2014 solider Stand</span>';
   } else {
-    msg = 'Wiederhole a^{m/n}=Wurzel und die drei Kernregeln (+, \u2212, \u00b7 bei Exponenten).';
+    msg = 'Wiederhole den Bruchexponenten als Wurzel und die drei Kernregeln (Produkt, Quotient, Potenz einer Potenz).';
     badges = '<span class="earned-badge bronze">Bronze \u2014 weiter \u00fcben</span>';
   }
   document.getElementById('finalMessage').textContent = msg;
