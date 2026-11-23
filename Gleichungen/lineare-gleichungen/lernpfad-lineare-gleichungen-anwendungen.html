@@ -185,11 +185,11 @@ MathJax = {
     <p>Frau Maier spart 15&nbsp;% ihres Monatsgehalts. Danach bleiben ihr 3&nbsp;060&nbsp;€. Wie hoch ist das Gehalt \(G\)?</p>
     <div class="input-group">
       <label for="pct_eq">Gleichung</label>
-      <input id="pct_eq" type="text" placeholder="z. B. G*0,85=3060">
+      <input id="pct_eq" type="text">
     </div>
     <div class="input-group">
       <label for="pct_g">Gehalt \(G\) in €</label>
-      <input id="pct_g" type="text" inputmode="decimal" placeholder="3600">
+      <input id="pct_g" type="text" inputmode="decimal">
     </div>
     <p style="margin-top:12px;">Bruttopreis 3&nbsp;222&nbsp;€ bei 20&nbsp;% MwSt. Netto \(N\)?</p>
     <div class="input-group">
@@ -251,19 +251,19 @@ MathJax = {
           <td>Saft 15&nbsp;%</td>
           <td><input id="md_m1" type="text" value="x" aria-label="Menge 1"></td>
           <td>15</td>
-          <td><input id="md_r1" type="text" placeholder="0,15·x" aria-label="rein 1"></td>
+          <td><input id="md_r1" type="text" aria-label="rein 1"></td>
         </tr>
         <tr>
           <td>Saft 40&nbsp;%</td>
           <td>4000</td>
           <td>40</td>
-          <td><input id="md_r2" type="text" placeholder="1600" aria-label="rein 2"></td>
+          <td><input id="md_r2" type="text" aria-label="rein 2"></td>
         </tr>
         <tr class="total">
           <td>Gemisch 30&nbsp;%</td>
-          <td><input id="md_mt" type="text" placeholder="4000+x" aria-label="Menge total"></td>
+          <td><input id="md_mt" type="text" aria-label="Menge total"></td>
           <td>30</td>
-          <td><input id="md_rt" type="text" placeholder="0,30·(4000+x)" aria-label="rein total"></td>
+          <td><input id="md_rt" type="text" aria-label="rein total"></td>
         </tr>
       </tbody>
     </table>
@@ -274,7 +274,7 @@ MathJax = {
     </div>
     <div class="input-group">
       <label for="md_x">Berechnetes \(x\) (Liter, gerundet ganzzahlig ok)</label>
-      <input id="md_x" type="text" inputmode="decimal" placeholder="2667">
+      <input id="md_x" type="text" inputmode="decimal">
     </div>
     <button type="button" class="btn btn-check" onclick="checkMixDemo()">Tabelle &amp; \(x\) prüfen ✓</button>
     <div class="feedback" id="fb_mix_demo"></div>

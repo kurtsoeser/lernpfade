@@ -13,6 +13,87 @@ MathJax = {
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
 <link rel="stylesheet" href="css/normalverteilung-lernpfad.css">
 <link rel="stylesheet" href="css/lernpfade-nav.css">
+<style>
+  .wg-fold {
+    margin: 10px 0;
+    padding: 12px 14px;
+    background: var(--blue-light);
+    border-radius: 12px;
+    border: 1px solid rgba(59,130,196,0.25);
+  }
+  .wg-fold > summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--blue-dark);
+  }
+  .wg-fold .wg-fold {
+    background: #fff;
+  }
+  .wg-count-wrap { overflow-x: auto; margin: 12px 0; }
+  .wg-count-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: #fff;
+  }
+  .wg-count-table th,
+  .wg-count-table td {
+    border: 1px solid rgba(59,130,196,0.28);
+    padding: 10px 12px;
+    text-align: center;
+    vertical-align: top;
+  }
+  .wg-count-table th {
+    background: #e8f2fb;
+    color: var(--blue-dark);
+  }
+  .wg-count-table td:first-child,
+  .wg-count-table th:first-child {
+    text-align: left;
+    font-weight: 700;
+    min-width: 9.5rem;
+  }
+  .wg-count-table .wg-core { background: var(--green-light); }
+  .wg-count-table .wg-note {
+    display: block;
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--text-light);
+  }
+  .wg-lab-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+  .wg-die { font-size: 3.4rem; line-height: 1; min-width: 1.2em; text-align: center; }
+  .wg-chip {
+    background: #fff; border-radius: 10px; padding: 8px 12px;
+    border: 1px solid rgba(59,130,196,0.25); font-size: 0.92rem;
+  }
+  .wg-roulette-num {
+    width: 76px; height: 76px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.7rem; color: #fff; background: #1a7a32;
+  }
+  .wg-roulette-num.red { background: #c0392b; }
+  .wg-roulette-num.black { background: #1c1c1c; }
+  .wg-preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+  .wg-tree-wrap {
+    overflow-x: auto; background: #fff; border-radius: 12px; padding: 8px;
+    border: 1px solid rgba(59,130,196,0.25);
+  }
+  .wg-tree-wrap svg {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+  }
+  .wg-step-row {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 4px 0 14px;
+  }
+  .wg-step-row #wgTreeStepLabel {
+    font-weight: 700; color: var(--blue-dark); min-width: 14em;
+  }
+  .wg-step-row button:disabled { opacity: 0.45; cursor: default; }
+</style>
 <script src="../js/lernpfade-registry.js"></script>
 <script src="js/lernpfade-nav.js" defer></script>
 </head>
@@ -23,7 +104,7 @@ MathJax = {
     <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
   </div>
   <div class="progress-label">
-    <span id="progressText">Station 0 von 7 abgeschlossen</span>
+    <span id="progressText">Station 0 von 8 abgeschlossen</span>
     <span id="progressPercent">0 %</span>
   </div>
 </div>
@@ -32,7 +113,7 @@ MathJax = {
 
 <div class="hero">
   <h1>Kombinatorik &amp; Wahrscheinlichkeit</h1>
-  <p class="subtitle">Grundlagen: Zählverfahren (Fakultät, Binomialkoeffizient), klassische und statistische Wahrscheinlichkeit, Additions- und Multiplikationsregel, bedingte Wahrscheinlichkeit — mit Übungen und Quiz.</p>
+  <p class="subtitle">Grundlagen: Zählverfahren, Laplace und relative Häufigkeit, Additions- und Multiplikationsregel, Baumdiagramme — an Roulette, Lotto und Karten, mit Ausprobieren und Abschlussquiz.</p>
   <span class="badge">Einstieg</span>
   <p style="margin-top:14px; font-size:0.88rem; color:var(--text-light); max-width:700px; margin-left:auto; margin-right:auto;">
     Als Nächstes: <a href="lernpfad-wahrscheinlichkeitsverteilungen.html" style="color:var(--blue-dark); font-weight:600;">Wahrscheinlichkeitsverteilungen</a>
@@ -45,8 +126,9 @@ MathJax = {
   <button type="button" class="tab-btn" onclick="switchTab(2)"><span class="tab-num">3</span>Laplace &amp; Statistik</button>
   <button type="button" class="tab-btn" onclick="switchTab(3)"><span class="tab-num">4</span>Addition</button>
   <button type="button" class="tab-btn" onclick="switchTab(4)"><span class="tab-num">5</span>Multiplikation</button>
-  <button type="button" class="tab-btn" onclick="switchTab(5)"><span class="tab-num">6</span>Interaktiv</button>
-  <button type="button" class="tab-btn" onclick="switchTab(6)"><span class="tab-num">7</span>Übungen &amp; Quiz</button>
+  <button type="button" class="tab-btn" onclick="switchTab(5)"><span class="tab-num">6</span>Ausprobieren</button>
+  <button type="button" class="tab-btn" onclick="switchTab(6)"><span class="tab-num">7</span>Baumdiagramm</button>
+  <button type="button" class="tab-btn" onclick="switchTab(7)"><span class="tab-num">8</span>Übungen</button>
 </div>
 
 <!-- ═══ STATION 1 ═══ -->
@@ -60,13 +142,23 @@ MathJax = {
     <div>
       <strong>Du lernst u.&nbsp;a.:</strong>
       <ul style="margin:8px 0 0 18px;">
-        <li>Fakultäten und Binomialkoeffizienten berechnen und deuten</li>
+        <li>Fakultäten und Binomialkoeffizienten berechnen, deuten und von anderen Zählmodellen unterscheiden</li>
         <li>klassische und statistische Wahrscheinlichkeiten unterscheiden</li>
         <li>Additions- und Multiplikationsregeln korrekt anwenden</li>
+        <li>zweistufige Vorgänge im Baumdiagramm lesen und Pfadwahrscheinlichkeiten berechnen</li>
         <li>Ergebnisse im Sachkontext interpretieren und begründen</li>
       </ul>
     </div>
   </div>
+
+  <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:8px;">Fragen, mit denen wir oft starten</h3>
+  <p>Noch ohne Formel. Drei Zählfragen aus dem Unterricht — die Ausarbeitung liegt in der nächsten Station.</p>
+  <ol style="margin:8px 0 0 22px;">
+    <li>Wie viele Möglichkeiten gibt es für die Augensumme 8 bei zwei Würfeln (1–6)?</li>
+    <li>Wie viele Möglichkeiten gibt es für die Augensumme 7 bei drei Würfeln (1–6)?</li>
+    <li>Wie viele Sitzordnungen gibt es in diesem Raum (für euch)?</li>
+  </ol>
+  <p style="margin-top:10px;">Die Sitzordnung führt auf die <strong>Fakultät</strong>. Die Würfel zählst du durch Auflisten; die Einordnung liegt in Station 2 zum Aufklappen. Ab Station 3 kommen Laplace, Roulette, Lotto und Karten — erst rechnen, dann in Station 6 ausprobieren und in Station 7 als Baum.</p>
 
   <div class="exercise">
     <div class="exercise-header">
@@ -106,6 +198,15 @@ MathJax = {
 <div class="tab-panel" id="panel1">
   <div class="ribbon">Fakultät und Binomialkoeffizient</div>
 
+  <div class="info-box concept">
+    <div class="icon">🎯</div>
+    <div>
+      <strong>Hauptpunkt dieser Station:</strong> Fakultät und Binomialkoeffizient berechnen und im Kontext deuten.
+      Sitzordnungen und Auswahlen ohne feste Rolle sind die beiden Geschichten dazu.
+      Kombinatorik umfasst noch mehr Modelle — die klappst du unten auf.
+    </div>
+  </div>
+
   <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark);">Fakultät</h3>
   <p>Die Fakultät einer natürlichen Zahl \(n\) schreibt man \(n!\) (sprich: „\(n\) Fakultät“) und definiert:</p>
   <div class="formula-box">
@@ -113,23 +214,57 @@ MathJax = {
     \[ n! = n\cdot(n-1)\cdot(n-2)\cdots 2\cdot 1 \]
     <p style="text-align:left; margin-top:10px; font-size:0.95rem;"><strong>Sonderfall:</strong> \(0! = 1\)</p>
   </div>
-  <p><strong>Beispiel:</strong> \(5! = 5\cdot4\cdot3\cdot2\cdot1 = 120\)</p>
   <div class="info-box success">
     <div class="icon">👉</div>
-    <div><strong>Bedeutung:</strong> \(n!\) ist die Anzahl der <strong>verschiedenen Anordnungen (Permutationen)</strong> von \(n\) unterscheidbaren Objekten.</div>
+    <div><strong>Bedeutung:</strong> \(n!\) ist die Anzahl der <strong>verschiedenen Anordnungen (Permutationen)</strong> von \(n\) unterscheidbaren Objekten. Jedes Objekt kommt genau einmal vor, die Reihenfolge zählt.</div>
   </div>
+
+  <p><strong>Beispiel — Sitzordnung.</strong> 5 Personen setzen sich auf 5 Plätze. Jede Person genau einmal, jede Reihenfolge zählt als eigene Sitzordnung:</p>
+  \[ 5! = 5\cdot 4\cdot 3\cdot 2\cdot 1 = 120 \]
+  <p>Es gibt <strong>120 Sitzordnungen</strong>. Stehen in eurem Raum mehr oder weniger Personen, rechnest du mit genau dieser Personenanzahl.</p>
 
   <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:24px;">Binomialkoeffizient</h3>
   <p>Der Binomialkoeffizient \(\binom{n}{k}\) zählt, wie viele Möglichkeiten es gibt, aus \(n\) Elementen <strong>genau \(k\)</strong> auszuwählen — <strong>ohne Reihenfolge</strong> (Kombinationen).</p>
   <div class="formula-box">
     <div class="formula-label">Berechnung</div>
-    \[ \binom{n}{k} = \frac{n!}{k!\,(n-k)!} \]
+    \[ \binom{n}{k} = \frac{n!}{k!\,(n-k)!} = \frac{n\cdot(n-1)\cdots(n-k+1)}{k!} \]
   </div>
-  <p><strong>Beispiel:</strong> Aus 6 Personen werden 2 für eine Präsentation gewählt:</p>
-  \[ \binom{6}{2} = \frac{6!}{2!\cdot 4!} = 15 \]
+  <p>Praktisch kürzt man oft: im Zähler \(k\) absteigende Faktoren, im Nenner \(k!\).</p>
+  <p><strong>Beispiel — Team ohne Rollen.</strong> Aus 6 Personen werden 2 für eine Präsentation gewählt. Es gibt keinen Vorsitz, \(\{A,B\}\) ist dieselbe Gruppe wie \(\{B,A\}\):</p>
+  \[ \binom{6}{2} = \frac{6\cdot 5}{2\cdot 1} = 15 \]
   <div class="info-box concept">
     <div class="icon">👉</div>
-    <div><strong>Deutung:</strong> Es gibt <strong>15 verschiedene Zweiergruppen</strong>.</div>
+    <div><strong>Deutung:</strong> Es gibt <strong>15 verschiedene Zweiergruppen</strong>. Hätten die beiden feste Aufgaben (Vortrag und Moderation), wäre die Reihenfolge wichtig: \(6\cdot 5 = 30\). Das ist keine Kombination mehr — die Einordnung steht im Überblick unten.</div>
+  </div>
+
+  <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:24px;">Aufgaben</h3>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Aufgabe 1</span>
+      <span class="exercise-title">Sitzordnung</span>
+    </div>
+    <p>6 Personen setzen sich auf 6 Plätze. Jede Person genau einmal. Wie viele Sitzordnungen gibt es?</p>
+    <div class="input-group">
+      <label for="wg_seat6">Anzahl</label>
+      <input type="text" id="wg_seat6" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgSeat6()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_seat6"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Aufgabe 2</span>
+      <span class="exercise-title">Auswahl ohne Rolle</span>
+    </div>
+    <p>Aus 10 Schüler:innen werden 3 für eine Gruppenarbeit gewählt. Es gibt keine festen Funktionen. Wie viele verschiedene Gruppen sind möglich?</p>
+    <div class="input-group">
+      <label for="wg_team10">Anzahl</label>
+      <input type="text" id="wg_team10" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgTeam10()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_team10"></div>
   </div>
 
   <div class="exercise">
@@ -155,10 +290,197 @@ MathJax = {
     </div>
     <div class="feedback" id="fb_wg1_2"></div>
 
+    <p style="margin-top:18px;"><strong>Frage 3:</strong> 6 Personen auf 6 Plätzen. Die Anzahl der Sitzordnungen ist …</p>
+    <div class="quiz-options" data-quiz="wg1_3" data-correct="0">
+      <div class="quiz-option" data-idx="0" onclick="selectQuiz(this)">\(6!\)</div>
+      <div class="quiz-option" data-idx="1" onclick="selectQuiz(this)">\(\binom{6}{2}\)</div>
+      <div class="quiz-option" data-idx="2" onclick="selectQuiz(this)">\(6^{6}\)</div>
+      <div class="quiz-option" data-idx="3" onclick="selectQuiz(this)">\(6+5+4+3+2+1\)</div>
+    </div>
+    <div class="feedback" id="fb_wg1_3"></div>
+
     <div style="margin-top:16px;">
-      <button type="button" class="btn btn-check" onclick="checkQuizGroup(1, ['wg1_1','wg1_2'])">Überprüfen ✓</button>
+      <button type="button" class="btn btn-check" onclick="checkQuizGroup(1, ['wg1_1','wg1_2','wg1_3'])">Überprüfen ✓</button>
     </div>
   </div>
+
+  <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:28px;">Rechner</h3>
+  <p>Hier kannst du die beiden Hauptwerkzeuge nachrechnen. Die Ausgabe von \(n!\) ist auf \(n\le 30\) beschränkt, der Binomialkoeffizient auf \(n\le 60\).</p>
+
+  <div class="exercise" style="margin-bottom:20px;">
+    <div class="exercise-header">
+      <span class="exercise-badge">Rechner</span>
+      <span class="exercise-title">Fakultät</span>
+    </div>
+    <div class="input-row" style="align-items:flex-end; gap:12px; flex-wrap:wrap;">
+      <div class="input-group">
+        <label for="wgFacN">\(n\)</label>
+        <input type="number" id="wgFacN" min="0" max="30" value="5" inputmode="numeric">
+      </div>
+      <button type="button" class="btn btn-check" id="wgCalcFac">Berechnen</button>
+    </div>
+    <p id="wgFacOut" style="margin-top:12px; font-family:ui-monospace,monospace; font-size:0.95rem; word-break:break-all;" aria-live="polite"></p>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Rechner</span>
+      <span class="exercise-title">Binomialkoeffizient</span>
+    </div>
+    <div class="input-row" style="align-items:flex-end; gap:12px; flex-wrap:wrap;">
+      <div class="input-group">
+        <label for="wgBinN">\(n\)</label>
+        <input type="number" id="wgBinN" min="0" max="60" value="45" inputmode="numeric">
+      </div>
+      <div class="input-group">
+        <label for="wgBinK">\(k\)</label>
+        <input type="number" id="wgBinK" min="0" max="45" value="6" inputmode="numeric">
+      </div>
+      <button type="button" class="btn btn-check" id="wgCalcBin">Berechnen</button>
+    </div>
+    <p id="wgBinOut" style="margin-top:12px; font-size:0.95rem;" aria-live="polite"></p>
+  </div>
+
+  <div class="info-box success" style="margin-top:20px;">
+    <div class="icon">🔗</div>
+    <div>Für Lotto „6 aus 45“ ist \(\binom{45}{6}\) genau die Anzahl der verschiedenen Tipps. Später steht \(\binom{n}{k}\) in der <a href="lernpfad-binomialverteilung.html" style="color:var(--blue-dark); font-weight:700;">Binomialverteilung</a>.</div>
+  </div>
+
+  <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:28px;">Vertiefung zum Aufklappen</h3>
+  <p>Für den weiteren Lernpfad reichen Fakultät und Binomialkoeffizient. Die Kästen zeigen, dass Kombinatorik mehr ist: Permutationen, Variationen und Kombinationen, jeweils ohne und mit Wiederholung. Aufklappen, wenn eine Situation nicht zu \(n!\) oder \(\binom{n}{k}\) passt.</p>
+
+  <details class="wg-fold">
+    <summary>Überblick: sechs Zählmodelle</summary>
+    <p style="margin-top:10px;">Drei Fragen, dann die Zelle in der Tabelle:</p>
+    <ol style="margin:8px 0 12px 22px;">
+      <li><strong>Zählt die Reihenfolge?</strong> Sitzordnung, Podest, PIN: ja. Team ohne Rollen: nein.</li>
+      <li><strong>Alle \(n\) Elemente oder nur \(k\) aus \(n\)?</strong> Alle auf einmal anordnen ist eine Permutation. Nur \(k\) herausgreifen ist Variation oder Kombination.</li>
+      <li><strong>Dürfen Elemente mehrfach vorkommen?</strong> PIN und Würfel: ja. Jede Person nur ein Platz: nein.</li>
+    </ol>
+    <div class="wg-count-wrap">
+      <table class="wg-count-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>ohne Wiederholung</th>
+            <th>mit Wiederholung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Permutationen<br><span class="wg-note">alle \(n\), Reihenfolge zählt</span></td>
+            <td class="wg-core">\(n!\)<span class="wg-note">Fakultät — Hauptpunkt</span></td>
+            <td>\(\dfrac{n!}{k_1!\,k_2!\,\cdots\,k_s!}\)<span class="wg-note">Multinomial</span></td>
+          </tr>
+          <tr>
+            <td>Variationen<br><span class="wg-note">\(k\) aus \(n\), Reihenfolge zählt</span></td>
+            <td>\(\dfrac{n!}{(n-k)!}\)<span class="wg-note">z. B. \(n\cdot(n-1)\cdots\)</span></td>
+            <td>\(n^{k}\)<span class="wg-note">\(k\)-Tupel</span></td>
+          </tr>
+          <tr>
+            <td>Kombinationen<br><span class="wg-note">\(k\) aus \(n\), Reihenfolge egal</span></td>
+            <td class="wg-core">\(\binom{n}{k}\)<span class="wg-note">Binomial — Hauptpunkt</span></td>
+            <td>\(\dbinom{n+k-1}{k}\)<span class="wg-note">Multimengen</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Grün markiert ist, was du in diesem Lernpfad sicher beherrschen sollst. Die anderen vier Zellen brauchst du zum Einordnen, nicht als eigenes Rechenkapitel.</p>
+  </details>
+
+  <details class="wg-fold">
+    <summary>Je ein kurzes Beispiel zu jedem Modell</summary>
+    <div style="margin-top:10px;">
+      <p><strong>Permutation ohne Wiederholung — \(n!\).</strong> 5 Personen, 5 Plätze: \(5! = 120\). Das ist die Sitzordnung von oben.</p>
+      <p style="margin-top:10px;"><strong>Permutation mit Wiederholung.</strong> Wie viele verschiedene „Wörter“ aus den Buchstaben von ANNA? Zwei A, zwei N:</p>
+      \[ \frac{4!}{2!\,2!} = 6 \]
+      <p><strong>Variation ohne Wiederholung.</strong> Aus 8 Läufer:innen die Plätze 1, 2 und 3. Niemand zweimal, die Reihenfolge zählt:</p>
+      \[ 8\cdot 7\cdot 6 = 336 \]
+      <p><strong>Variation mit Wiederholung.</strong> Vierstellige PIN, Ziffern 0–9, Wiederholung erlaubt: \(10^{4} = 10\,000\). Zwei unterscheidbare Würfel: \(6^{2} = 36\) Ergebnisse.</p>
+      <p style="margin-top:10px;"><strong>Kombination ohne Wiederholung — \(\binom{n}{k}\).</strong> Aus 6 Personen 2 ohne Rolle: \(\binom{6}{2} = 15\).</p>
+      <p style="margin-top:10px;"><strong>Kombination mit Wiederholung.</strong> Drei Kugeln aus vier Eissorten, die Reihenfolge in der Kugel ist egal, eine Sorte darf mehrfach vorkommen:</p>
+      \[ \binom{4+3-1}{3} = \binom{6}{3} = 20 \]
+      <p>Diese letzte Formel taucht im weiteren Pfad nicht mehr auf. Sie schließt nur die Tabelle.</p>
+    </div>
+  </details>
+
+  <details class="wg-fold">
+    <summary>Würfel zählen — die Fragen vom Einstieg</summary>
+    <p style="margin-top:10px;">Die Würfel gelten als unterscheidbar: \((2,6)\) und \((6,2)\) sind zwei Ergebnisse. Erst alle Möglichkeiten, dann die günstigen. Die Wahrscheinlichkeit daraus kommt in Station 3 (Laplace).</p>
+
+    <div class="exercise" style="margin-top:14px;">
+      <div class="exercise-header">
+        <span class="exercise-badge">Würfel</span>
+        <span class="exercise-title">Zwei Würfel, Summe 8</span>
+      </div>
+      <p>Wie viele Ergebnisse haben die Augensumme 8?</p>
+      <div class="input-group">
+        <label for="wg_dice8">Anzahl</label>
+        <input type="text" id="wg_dice8" autocomplete="off">
+      </div>
+      <button type="button" class="btn btn-check" onclick="checkWgDice8()">Überprüfen</button>
+      <div class="feedback" id="fb_wg_dice8"></div>
+      <details class="wg-fold">
+        <summary>Lösung anzeigen</summary>
+        <p style="margin-top:8px;">Günstig sind \((2,6)\), \((3,5)\), \((4,4)\), \((5,3)\), \((6,2)\). Das sind <strong>5</strong> Ergebnisse. Alle möglichen Ergebnisse sind \(6\cdot 6 = 36\).</p>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="exercise-header">
+        <span class="exercise-badge">Würfel</span>
+        <span class="exercise-title">Drei Würfel, Summe 7</span>
+      </div>
+      <p>Wie viele Ergebnisse haben die Augensumme 7? Alle Ergebnisse insgesamt wären \(6^{3} = 216\).</p>
+      <div class="input-group">
+        <label for="wg_dice7">Anzahl mit Summe 7</label>
+        <input type="text" id="wg_dice7" autocomplete="off">
+      </div>
+      <button type="button" class="btn btn-check" onclick="checkWgDice7()">Überprüfen</button>
+      <div class="feedback" id="fb_wg_dice7"></div>
+      <details class="wg-fold">
+        <summary>Lösung anzeigen</summary>
+        <p style="margin-top:8px;">Nach Mustern zählen, dann die Reihenfolgen:</p>
+        <ul style="margin:8px 0 0 18px;">
+          <li>\(1,1,5\): die 5 hat 3 Plätze → 3</li>
+          <li>\(1,2,4\): drei verschiedene Zahlen → \(3! = 6\)</li>
+          <li>\(1,3,3\): die 1 hat 3 Plätze → 3</li>
+          <li>\(2,2,3\): die 3 hat 3 Plätze → 3</li>
+        </ul>
+        <p style="margin-top:8px;">Zusammen \(3+6+3+3 = 15\).</p>
+      </details>
+    </div>
+  </details>
+
+  <details class="wg-fold">
+    <summary>Zwei weitere Aufgaben zum Einordnen</summary>
+    <div class="exercise" style="margin-top:14px;">
+      <div class="exercise-header">
+        <span class="exercise-badge">Einordnen</span>
+        <span class="exercise-title">Podest</span>
+      </div>
+      <p>Aus 8 Läufer:innen werden Platz 1, 2 und 3 vergeben. Niemand steht zweimal auf dem Podest. Wie viele Möglichkeiten?</p>
+      <div class="input-group">
+        <label for="wg_podium">Anzahl</label>
+        <input type="text" id="wg_podium" autocomplete="off">
+      </div>
+      <button type="button" class="btn btn-check" onclick="checkWgPodium()">Überprüfen</button>
+      <div class="feedback" id="fb_wg_podium"></div>
+    </div>
+    <div class="exercise">
+      <div class="exercise-header">
+        <span class="exercise-badge">Einordnen</span>
+        <span class="exercise-title">PIN</span>
+      </div>
+      <p>Vierstellige PIN aus den Ziffern 0–9, Wiederholung erlaubt. Wie viele PINs gibt es?</p>
+      <div class="input-group">
+        <label for="wg_pin">Anzahl</label>
+        <input type="text" id="wg_pin" autocomplete="off">
+      </div>
+      <button type="button" class="btn btn-check" onclick="checkWgPin()">Überprüfen</button>
+      <div class="feedback" id="fb_wg_pin"></div>
+    </div>
+  </details>
 
   <div class="tab-nav">
     <button type="button" class="btn btn-prev" onclick="switchTab(0)">← Zurück</button>
@@ -176,8 +498,44 @@ MathJax = {
     <div class="formula-label">Laplace-Formel</div>
     \[ P(E) = \frac{\text{Anzahl günstiger Ergebnisse}}{\text{Anzahl aller möglichen Ergebnisse}} \]
   </div>
-  <p><strong>Beispiel:</strong> fairer Würfel, \(E\): „Augenzahl größer als 4“ — günstig sind 5 und 6:</p>
+  <p><strong>Beispiel Würfel:</strong> fairer Würfel, \(E\): „Augenzahl größer als 4“ — günstig sind 5 und 6:</p>
   \[ P(E) = \frac{2}{6} = \frac{1}{3} \]
+
+  <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:22px;">Roulette — Laplace mit 37 Feldern</h3>
+  <p>Europäisches Roulette: die Felder \(0,1,2,\ldots,36\). Jedes Feld ist gleich wahrscheinlich, die Null ist grün, 18 Felder sind rot, 18 schwarz.</p>
+  \[ P(\text{Rot}) = \frac{18}{37} \qquad P(\text{Zero}) = \frac{1}{37} \]
+  <div class="info-box warning">
+    <div class="icon">👉</div>
+    <div>Rot ist <strong>nicht</strong> \(\frac{1}{2}\). Die Null gehört weder zu Rot noch zu Schwarz, auch nicht zu Pair/Impair oder Passe/Manque (1–18 bzw. 19–36). Jede dieser Chancen hat 18 günstige Felder von 37.</div>
+  </div>
+
+  <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:22px;">Lotto 6 aus 45</h3>
+  <p>Ein Tipp ist eine Auswahl von 6 Zahlen aus 45, die Reihenfolge im Tipp spielt keine Rolle. Das ist der Binomialkoeffizient aus Station 2:</p>
+  \[ \binom{45}{6} = 8\,145\,060 \]
+  <p>Genau einer dieser Tipps ist der richtige. Laplace:</p>
+  \[ P(\text{6 Richtige}) = \frac{1}{8\,145\,060} \]
+  <p>Dieselbe Zahl entsteht beim Ziehen ohne Zurücklegen, wenn jede Reihenfolge der sechs Richtigen zählt:</p>
+  \[ \frac{6}{45}\cdot\frac{5}{44}\cdot\frac{4}{43}\cdot\frac{3}{42}\cdot\frac{2}{41}\cdot\frac{1}{40} = \frac{720}{5\,864\,443\,200} = \frac{1}{8\,145\,060} \]
+  <p>Der Zähler \(720 = 6!\) sind die Reihenfolgen der sechs richtigen Zahlen. Die Pfadrechnung dazu ist die Multiplikationsregel in Station 5.</p>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Aufgabe</span>
+      <span class="exercise-title">Roulette und Lotto</span>
+    </div>
+    <p>Wie groß ist \(P(\text{Rot})\)? Bruch.</p>
+    <div class="input-group">
+      <label for="wg_rot">Bruch</label>
+      <input type="text" id="wg_rot" autocomplete="off">
+    </div>
+    <p style="margin-top:12px;">Wie viele verschiedene Tipps gibt es bei 6 aus 45?</p>
+    <div class="input-group">
+      <label for="wg_lotto">Anzahl</label>
+      <input type="text" id="wg_lotto" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgLaplaceTasks()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_laplace"></div>
+  </div>
 
   <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:22px;">Statistischer Wahrscheinlichkeitsbegriff</h3>
   <p>Wahrscheinlichkeit wird aus <strong>Häufigkeiten</strong> bei vielen Wiederholungen <strong>geschätzt</strong>:</p>
@@ -189,7 +547,7 @@ MathJax = {
   \[ P(\text{Kauf}) \approx \frac{50}{200} = 0{,}25 \]
   <div class="info-box concept">
     <div class="icon">👉</div>
-    <div>Diese Wahrscheinlichkeit stützt sich auf <strong>empirische Daten</strong>, nicht auf ein idealisiertes Gleichwahrscheinlichkeitsmodell.</div>
+    <div>Diese Wahrscheinlichkeit stützt sich auf <strong>empirische Daten</strong>, nicht auf ein idealisiertes Gleichwahrscheinlichkeitsmodell. Ein Reißnagel hat keine zwei gleich wahrscheinlichen Seiten — dort schätzt du mit der relativen Häufigkeit, nicht mit Laplace. In Station 6 kannst du Würfel und Roulette selbst werfen und beides vergleichen.</div>
   </div>
 
   <div class="exercise">
@@ -215,8 +573,17 @@ MathJax = {
     </div>
     <div class="feedback" id="fb_wg2_2"></div>
 
+    <p style="margin-top:18px;"><strong>Frage 3:</strong> Beim europäischen Roulette (Felder 0 bis 36) gilt \(P(\text{Rot})=\) …</p>
+    <div class="quiz-options" data-quiz="wg2_3" data-correct="1">
+      <div class="quiz-option" data-idx="0" onclick="selectQuiz(this)">\(\frac{1}{2}\), weil Rot und Schwarz sich die Waage halten</div>
+      <div class="quiz-option" data-idx="1" onclick="selectQuiz(this)">\(\frac{18}{37}\), weil die Null mitzählt</div>
+      <div class="quiz-option" data-idx="2" onclick="selectQuiz(this)">\(\frac{18}{36}\), die Null lässt man weg</div>
+      <div class="quiz-option" data-idx="3" onclick="selectQuiz(this)">\(\frac{1}{37}\)</div>
+    </div>
+    <div class="feedback" id="fb_wg2_3"></div>
+
     <div style="margin-top:16px;">
-      <button type="button" class="btn btn-check" onclick="checkQuizGroup(2, ['wg2_1','wg2_2'])">Überprüfen ✓</button>
+      <button type="button" class="btn btn-check" onclick="checkQuizGroup(2, ['wg2_1','wg2_2','wg2_3'])">Überprüfen ✓</button>
     </div>
   </div>
 
@@ -250,6 +617,26 @@ MathJax = {
   <div class="info-box success">
     <div class="icon">👉</div>
     <div><strong>Interpretation:</strong> 80&nbsp;% der Schüler:innen erfüllen <strong>mindestens eines</strong> der beiden Merkmale.</div>
+  </div>
+
+  <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:22px;">Roulette: ausschließen oder überschneiden</h3>
+  <p><strong>Rot oder Schwarz.</strong> Beides zugleich geht nicht, die Null bleibt draußen:</p>
+  \[ P(\text{Rot}\cup\text{Schwarz}) = \frac{18}{37} + \frac{18}{37} = \frac{36}{37} \]
+  <p><strong>Rot oder Pair.</strong> Pair sind die 18 geraden Zahlen von 2 bis 36. Acht davon sind rot: 12, 14, 16, 18, 30, 32, 34, 36. Die stehen in beiden Mengen, deshalb abziehen:</p>
+  \[ P(\text{Rot}\cup\text{Pair}) = \frac{18}{37} + \frac{18}{37} - \frac{8}{37} = \frac{28}{37} \]
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Aufgabe</span>
+      <span class="exercise-title">Rot oder Schwarz</span>
+    </div>
+    <p>Wie groß ist \(P(\text{Rot oder Schwarz})\)? Bruch.</p>
+    <div class="input-group">
+      <label for="wg_rotblack">Bruch</label>
+      <input type="text" id="wg_rotblack" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgRotBlack()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_rotblack"></div>
   </div>
 
   <div class="exercise">
@@ -316,6 +703,35 @@ MathJax = {
     <div><strong>Interpretation:</strong> Nach der ersten roten Kugel ändert sich die Zusammensetzung — daher ist die zweite Wahrscheinlichkeit <strong>bedingt</strong>.</div>
   </div>
 
+  <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:22px;">Karten — zwei Züge ohne Zurücklegen</h3>
+  <p>Ein Blatt hat 52 Karten, vier Asse, 13 Herzen. Die zweite Karte sieht ein kleineres Blatt.</p>
+  <p><strong>Zwei Asse hintereinander.</strong></p>
+  \[ P = \frac{4}{52}\cdot\frac{3}{51} = \frac{12}{2652} = \frac{1}{221} \]
+  <p><strong>Ein Paar</strong> (zweite Karte derselbe Wert wie die erste): Es gibt 13 Werte, und für jeden dieselbe Rechnung wie bei den Assen.</p>
+  \[ P(\text{Paar}) = 13\cdot\frac{4}{52}\cdot\frac{3}{51} = \frac{156}{2652} = \frac{13}{221} \]
+  <p><strong>Zwei Herzen.</strong> Hier ist die Farbe fest, nicht der Wert:</p>
+  \[ P(\text{zwei Herzen}) = \frac{13}{52}\cdot\frac{12}{51} = \frac{156}{2652} = \frac{13}{221} \]
+  <div class="info-box concept">
+    <div class="icon">👉</div>
+    <div>Paar und zwei Herzen liefern denselben Bruch, die Geschichten sind verschieden. Beim Paar multiplizierst du 13 gleichartige Wege, bei den Herzen einen Weg mit 13 günstigen Karten im ersten Zug.</div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Aufgabe</span>
+      <span class="exercise-title">Zwei Asse</span>
+    </div>
+    <p>Wie groß ist die Wahrscheinlichkeit, zuerst ein Ass und dann noch ein Ass zu ziehen? Bruch, gekürzt oder ungekürzt.</p>
+    <div class="input-group">
+      <label for="wg_aces">Bruch</label>
+      <input type="text" id="wg_aces" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgAces()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_aces"></div>
+  </div>
+
+  <p style="margin-top:8px;">Schlagzeilen der Art „In dieser Stadt werden nur Mädchen geboren“ hängen an einer <strong>Bedingung</strong>: Was weiß man schon, bevor man die Wahrscheinlichkeit nennt? Solche Fälle liest du in Station 7 am Baum, nicht an einer einzelnen Laplace-Quote.</p>
+
   <div class="exercise">
     <div class="exercise-header">
       <span class="exercise-badge">Quick-Check</span>
@@ -346,78 +762,117 @@ MathJax = {
 
   <div class="tab-nav">
     <button type="button" class="btn btn-prev" onclick="switchTab(3)">← Zurück</button>
-    <button type="button" class="btn btn-next" onclick="switchTab(5)">Weiter: Interaktiv →</button>
+    <button type="button" class="btn btn-next" onclick="switchTab(5)">Weiter: Ausprobieren →</button>
   </div>
 </div>
 
 <!-- ═══ STATION 6 ═══ -->
 <div class="tab-panel" id="panel5">
-  <div class="ribbon">Interaktive Rechner</div>
+  <div class="ribbon">Einstufig und mehrstufig ausprobieren</div>
 
-  <p>Berechne <strong>Fakultäten</strong> und <strong>Binomialkoeffizienten</strong> — exakt mit ganzen Zahlen (BigInt im Browser). Für \(n!\) ist die Ausgabe auf <strong>\(n\le 30\)</strong> beschränkt (Lesbarkeit).</p>
+  <p>Hier wird nichts mehr ausgerechnet, was der Rechner in Station 2 schon kann. Du wirfst, ziehst und vergleichst die <strong>relative Häufigkeit</strong> mit dem Laplace-Wert.</p>
 
-  <div class="exercise" style="margin-bottom:20px;">
+  <div class="exercise">
     <div class="exercise-header">
-      <span class="exercise-badge">Rechner</span>
-      <span class="exercise-title">Fakultät</span>
+      <span class="exercise-badge">1 Stufe</span>
+      <span class="exercise-title">Ein Würfel</span>
     </div>
-    <div class="input-row" style="align-items:flex-end; gap:12px; flex-wrap:wrap;">
-      <div class="input-group">
-        <label for="wgFacN">\(n\)</label>
-        <input type="number" id="wgFacN" min="0" max="30" value="5" inputmode="numeric">
-      </div>
-      <button type="button" class="btn btn-check" id="wgCalcFac">Berechnen</button>
+    <p>Ereignis: Augenzahl größer als 4. Laplace: \(\frac{1}{3}\).</p>
+    <div class="wg-lab-row">
+      <div class="wg-die" id="wgDie1" aria-hidden="true">⚀</div>
+      <button type="button" class="btn btn-check" id="wgRoll1">Werfen</button>
+      <button type="button" class="btn btn-hint" id="wgReset1">Zurücksetzen</button>
     </div>
-    <p id="wgFacOut" style="margin-top:12px; font-family:ui-monospace,monospace; font-size:0.95rem; word-break:break-all;" aria-live="polite"></p>
+    <div class="wg-lab-row">
+      <span class="wg-chip" id="wgDie1Stats">Noch keine Würfe.</span>
+    </div>
   </div>
 
   <div class="exercise">
     <div class="exercise-header">
-      <span class="exercise-badge">Rechner</span>
-      <span class="exercise-title">Binomialkoeffizient</span>
+      <span class="exercise-badge">1 Stufe</span>
+      <span class="exercise-title">Roulette</span>
     </div>
-    <div class="input-row" style="align-items:flex-end; gap:12px; flex-wrap:wrap;">
-      <div class="input-group">
-        <label for="wgBinN">\(n\)</label>
-        <input type="number" id="wgBinN" min="0" max="60" value="6" inputmode="numeric">
+    <p>37 Felder, gleich wahrscheinlich. Rot sollte sich auf lange Sicht bei \(\frac{18}{37}\approx 48{,}6\,\%\) einpendeln — nicht bei 50&nbsp;%.</p>
+    <div class="wg-lab-row">
+      <div class="wg-roulette-num green" id="wgWheel">0</div>
+      <div>
+        <div id="wgWheelInfo">Noch nicht gedreht.</div>
+        <div class="wg-lab-row">
+          <button type="button" class="btn btn-check" id="wgSpin">Drehen</button>
+          <button type="button" class="btn btn-hint" id="wgResetWheel">Zurücksetzen</button>
+        </div>
       </div>
-      <div class="input-group">
-        <label for="wgBinK">\(k\)</label>
-        <input type="number" id="wgBinK" min="0" max="6" value="2" inputmode="numeric">
-      </div>
-      <button type="button" class="btn btn-check" id="wgCalcBin">Berechnen</button>
     </div>
-    <p id="wgBinOut" style="margin-top:12px; font-size:0.95rem;" aria-live="polite"></p>
+    <span class="wg-chip" id="wgWheelStats">Noch keine Drehungen.</span>
   </div>
 
-  <div class="info-box success" style="margin-top:20px;">
-    <div class="icon">🔗</div>
-    <div>Später taucht \(\binom{n}{k}\) in der <strong>Binomialverteilung</strong> als Faktor in \(P(X=k)\) auf — siehe Lernpfad <a href="lernpfad-binomialverteilung.html" style="color:var(--blue-dark); font-weight:700;">Binomialverteilung</a>.</div>
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">2 Stufen</span>
+      <span class="exercise-title">Zwei Würfel</span>
+    </div>
+    <p>Beide Würfel auf einmal. Summe 8 hat die Laplace-Wahrscheinlichkeit \(\frac{5}{36}\).</p>
+    <div class="wg-lab-row">
+      <div class="wg-die" id="wgDie2a" aria-hidden="true">⚀</div>
+      <div class="wg-die" id="wgDie2b" aria-hidden="true">⚀</div>
+      <button type="button" class="btn btn-check" id="wgRoll2">Werfen</button>
+      <button type="button" class="btn btn-hint" id="wgReset2">Zurücksetzen</button>
+    </div>
+    <span class="wg-chip" id="wgDie2Stats">Noch keine Würfe.</span>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">3 Stufen</span>
+      <span class="exercise-title">Drei Würfel</span>
+    </div>
+    <p>Drei Würfe hintereinander, die Summe zählt. Summe 7: \(\frac{15}{216}\). Das sind die 15 Ergebnisse aus der Vertiefung in Station 2.</p>
+    <div class="wg-lab-row">
+      <div class="wg-die" id="wgDie3a" aria-hidden="true">⚀</div>
+      <div class="wg-die" id="wgDie3b" aria-hidden="true">⚀</div>
+      <div class="wg-die" id="wgDie3c" aria-hidden="true">⚀</div>
+      <button type="button" class="btn btn-check" id="wgRoll3">Werfen</button>
+      <button type="button" class="btn btn-hint" id="wgReset3">Zurücksetzen</button>
+    </div>
+    <span class="wg-chip" id="wgDie3Stats">Noch keine Würfe.</span>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">2 Stufen</span>
+      <span class="exercise-title">Urne ohne Zurücklegen</span>
+    </div>
+    <p>5 rote und 3 blaue Kugeln. Jeder Klick zieht zwei Kugeln ohne Zurücklegen und zeigt den Pfad. Laplace für „beide rot“: \(\frac{5}{8}\cdot\frac{4}{7}=\frac{5}{14}\).</p>
+    <div class="wg-lab-row">
+      <button type="button" class="btn btn-check" id="wgDrawUrn">Zwei Kugeln ziehen</button>
+      <button type="button" class="btn btn-hint" id="wgResetUrn">Zurücksetzen</button>
+    </div>
+    <p id="wgUrnPath" style="margin-top:8px;">Noch keine Ziehung.</p>
+    <span class="wg-chip" id="wgUrnStats">Noch keine Versuche.</span>
   </div>
 
   <div class="exercise">
     <div class="exercise-header">
       <span class="exercise-badge">Quick-Check</span>
-      <span class="exercise-title">Einordnung</span>
+      <span class="exercise-title">Was du siehst</span>
     </div>
-    <p><strong>Frage 1:</strong> \(P(B\mid A)\) unterscheidet sich von \(P(B)\), wenn …</p>
-    <div class="quiz-options" data-quiz="wg5_1" data-correct="2">
-      <div class="quiz-option" data-idx="0" onclick="selectQuiz(this)">\(A\) und \(B\) unabhängig sind</div>
-      <div class="quiz-option" data-idx="1" onclick="selectQuiz(this)">\(P(A)=0\) ist</div>
-      <div class="quiz-option" data-idx="2" onclick="selectQuiz(this)">das Eintreten von \(A\) die Chance für \(B\) ändert (Abhängigkeit)</div>
-      <div class="quiz-option" data-idx="3" onclick="selectQuiz(this)">immer — ohne Ausnahme</div>
+    <p><strong>Frage 1:</strong> Wirfst du einen fairen Würfel sehr oft, nähert sich die relative Häufigkeit von „größer als 4“ …</p>
+    <div class="quiz-options" data-quiz="wg5_1" data-correct="0">
+      <div class="quiz-option" data-idx="0" onclick="selectQuiz(this)">\(\frac{1}{3}\)</div>
+      <div class="quiz-option" data-idx="1" onclick="selectQuiz(this)">immer exakt dem letzten Wurf</div>
+      <div class="quiz-option" data-idx="2" onclick="selectQuiz(this)">\(\frac{1}{6}\)</div>
+      <div class="quiz-option" data-idx="3" onclick="selectQuiz(this)">\(\frac{1}{2}\), weil der Würfel fair ist</div>
     </div>
     <div class="feedback" id="fb_wg5_1"></div>
-
-    <p style="margin-top:18px;"><strong>Frage 2:</strong> \(\displaystyle\frac{5}{8}\cdot\frac{4}{7}\) im Urnenbeispiel steht für …</p>
+    <p style="margin-top:18px;"><strong>Frage 2:</strong> Die Laplace-Wahrscheinlichkeit für Summe 8 bei zwei fairen Würfeln ist …</p>
     <div class="quiz-options" data-quiz="wg5_2" data-correct="1">
-      <div class="quiz-option" data-idx="0" onclick="selectQuiz(this)">zwei unabhängige Ziehungen mit Zurücklegen</div>
-      <div class="quiz-option" data-idx="1" onclick="selectQuiz(this)">zwei Ziehungen ohne Zurücklegen (bedingte zweite Wahrscheinlichkeit)</div>
-      <div class="quiz-option" data-idx="2" onclick="selectQuiz(this)">\(P(A)+P(B)\)</div>
-      <div class="quiz-option" data-idx="3" onclick="selectQuiz(this)">die Laplace-Wahrscheinlichkeit eines Würfels</div>
+      <div class="quiz-option" data-idx="0" onclick="selectQuiz(this)">\(\frac{1}{6}\)</div>
+      <div class="quiz-option" data-idx="1" onclick="selectQuiz(this)">\(\frac{5}{36}\)</div>
+      <div class="quiz-option" data-idx="2" onclick="selectQuiz(this)">\(\frac{8}{36}\)</div>
+      <div class="quiz-option" data-idx="3" onclick="selectQuiz(this)">\(\frac{1}{36}\)</div>
     </div>
     <div class="feedback" id="fb_wg5_2"></div>
-
     <div style="margin-top:16px;">
       <button type="button" class="btn btn-check" onclick="checkQuizGroup(5, ['wg5_1','wg5_2'])">Überprüfen ✓</button>
     </div>
@@ -425,18 +880,123 @@ MathJax = {
 
   <div class="tab-nav">
     <button type="button" class="btn btn-prev" onclick="switchTab(4)">← Zurück</button>
-    <button type="button" class="btn btn-next" onclick="switchTab(6)">Weiter: Übungen &amp; Quiz →</button>
+    <button type="button" class="btn btn-next" onclick="switchTab(6)">Weiter: Baumdiagramm →</button>
   </div>
 </div>
 
 <!-- ═══ STATION 7 ═══ -->
 <div class="tab-panel" id="panel6">
+  <div class="ribbon">Baumdiagramme</div>
+
+  <p>Ein Baumdiagramm brauchst du, sobald ein Zufallsvorgang <strong>mehrere Stufen</strong> hat. An jedem Ast steht die Wahrscheinlichkeit genau dieses Schritts — oft als Bruch, nicht nur als Kommazahl. Wähle Medikament, Sprachprüfung oder Hotel und lass den Baum Stufe für Stufe wachsen. Unter dem Bild stehen die Rechenschritte dazu.</p>
+
+  <div class="wg-preset-row">
+    <button type="button" class="btn btn-check" id="wgPreMed">Medikament</button>
+    <button type="button" class="btn btn-check" id="wgPreLang">Sprachprüfung</button>
+    <button type="button" class="btn btn-check" id="wgPreHotel">Hotel</button>
+  </div>
+
+  <div class="input-row" style="align-items:flex-end; gap:12px; flex-wrap:wrap;">
+    <div class="input-group">
+      <label for="wgLabA">1. Ast</label>
+      <input type="text" id="wgLabA" value="Wirkstoff" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="wgP">Wahrscheinlichkeit</label>
+      <input type="text" id="wgP" value="0,5" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="wgLabB">danach „Treffer“</label>
+      <input type="text" id="wgLabB" value="Besserung" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="wgQ">falls 1. Ast</label>
+      <input type="text" id="wgQ" value="0,65" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="wgR">falls anderer Ast</label>
+      <input type="text" id="wgR" value="0,55" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" id="wgTreeDraw">Ablauf starten</button>
+  </div>
+  <p style="font-size:0.88rem; color:var(--text-light);">Kommazahlen wie 0,65 werden auf den Ästen als gekürzter Bruch gezeigt, hier \(\frac{13}{20}\). Einen Bruch wie \(\frac{2}{3}\) kannst du direkt eintragen. Der zweite Ast einer Stufe ist immer der Rest zu 1.</p>
+
+  <div class="wg-step-row">
+    <button type="button" class="btn btn-prev" id="wgTreeBack">← Schritt zurück</button>
+    <span id="wgTreeStepLabel">Schritt 1 von 4</span>
+    <button type="button" class="btn btn-next" id="wgTreeNext">Nächster Schritt →</button>
+    <button type="button" class="btn btn-check" id="wgTreeAll">Ganzen Baum zeigen</button>
+  </div>
+
+  <div class="wg-tree-wrap" id="wgTree"></div>
+  <div class="info-box concept" id="wgTreeStory" style="margin-top:12px;">
+    <div class="icon" id="wgTreeStepIcon">1</div>
+    <div id="wgTreeStoryBody"></div>
+  </div>
+
+  <div class="formula-box" style="text-align:left;">
+    <div class="formula-label">Merke · Pfadregeln</div>
+    <p>Ein Baumdiagramm veranschaulicht einen mehrstufigen Zufallsvorgang. Die Wahrscheinlichkeit eines einzelnen Schritts steht am zugehörigen Ast.</p>
+    <p><strong>1. Pfadregel.</strong> Die Wahrscheinlichkeit eines Pfades erhält man, indem man die Wahrscheinlichkeiten längs des Pfades multipliziert.</p>
+    \[ P(\text{Pfad}) = p_1 \cdot p_2 \]
+    <p><strong>2. Pfadregel.</strong> Die Wahrscheinlichkeit eines Ereignisses erhält man, indem man die Wahrscheinlichkeiten der Pfade addiert, die zu diesem Ereignis gehören.</p>
+    \[ P(E) = P(\text{Pfad}_1) + P(\text{Pfad}_2) + \cdots \]
+    <p>Zwei Kontrollen gelten immer: Die Summe der Wahrscheinlichkeiten an den Ästen, die von einem Verzweigungspunkt ausgehen, ist 1. Die Summe der Wahrscheinlichkeiten aller Pfade — aller Elementarereignisse — ist ebenfalls 1.</p>
+  </div>
+
+  <details class="wg-fold">
+    <summary>Regenschirm — nur die 1. Pfadregel</summary>
+    <p style="margin-top:8px;">Beim Nähen tritt bei 1 von 5 Schirmen ein Fehler auf. Von diesen haben 30&nbsp;% zusätzlich einen Fehler im Muster.</p>
+    \[ P(\text{beide Fehler}) = \frac{1}{5}\cdot\frac{3}{10} = \frac{3}{50} = 0{,}06 \]
+    <p>Hier brauchst du nur diesen einen Pfad. Die Summe über mehrere Pfade brauchst du, wenn das Zielereignis auf mehr als einem Ast liegt — wie die Besserung mit und ohne Wirkstoff.</p>
+  </details>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Aufgabe</span>
+      <span class="exercise-title">Medikament</span>
+    </div>
+    <p>50&nbsp;% bekommen den Wirkstoff. Davon bessern sich 65&nbsp;%. Von den übrigen bessern sich 55&nbsp;%. Wie groß ist \(P(\text{Besserung})\)?</p>
+    <div class="input-group">
+      <label for="wg_med">Antwort</label>
+      <input type="text" id="wg_med" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgMed()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_med"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Quick-Check</span>
+      <span class="exercise-title">Pfad und Summe</span>
+    </div>
+    <p>30&nbsp;% wählen Spanisch, 70&nbsp;% Englisch. Die Prüfung schaffen 80&nbsp;% der Spanisch-Gruppe und 90&nbsp;% der Englisch-Gruppe. Der Term \(0{,}3\cdot 0{,}8 + 0{,}7\cdot 0{,}9\) ist …</p>
+    <div class="quiz-options" data-quiz="wg6_1" data-correct="0">
+      <div class="quiz-option" data-idx="0" onclick="selectQuiz(this)">die Wahrscheinlichkeit, dass eine zufällige Person die Prüfung schafft</div>
+      <div class="quiz-option" data-idx="1" onclick="selectQuiz(this)">nur die Wahrscheinlichkeit „Spanisch und geschafft“</div>
+      <div class="quiz-option" data-idx="2" onclick="selectQuiz(this)">die Wahrscheinlichkeit, Spanisch zu wählen</div>
+      <div class="quiz-option" data-idx="3" onclick="selectQuiz(this)">eine relative Häufigkeit aus einer konkreten Stichprobe</div>
+    </div>
+    <div class="feedback" id="fb_wg6_1"></div>
+    <div style="margin-top:16px;">
+      <button type="button" class="btn btn-check" onclick="checkQuizGroup(6, ['wg6_1'])">Überprüfen ✓</button>
+    </div>
+  </div>
+
+  <div class="tab-nav">
+    <button type="button" class="btn btn-prev" onclick="switchTab(5)">← Zurück</button>
+    <button type="button" class="btn btn-next" onclick="switchTab(7)">Weiter: Übungen &amp; Quiz →</button>
+  </div>
+</div>
+
+<!-- ═══ STATION 8 ═══ -->
+<div class="tab-panel" id="panel7">
   <div class="ribbon">Übungen &amp; Abschlussquiz</div>
 
   <div class="info-box concept">
     <div class="icon">✅</div>
     <div>
-      <strong>Kompetenzziel:</strong> Du kannst Fakultäten und Binomialkoeffizienten berechnen und deuten, klassische und statistische Wahrscheinlichkeiten unterscheiden, Additions- und Multiplikationsregeln anwenden und Ergebnisse im Kontext begründen.
+      <strong>Kompetenzziel:</strong> Du kannst Fakultät und Binomialkoeffizient deuten, Laplace und relative Häufigkeit unterscheiden, Additions- und Multiplikationssatz an Roulette, Lotto und Karten anwenden und einen zweistufigen Baum lesen.
     </div>
   </div>
 
@@ -445,10 +1005,10 @@ MathJax = {
       <span class="exercise-badge">Übung A</span>
       <span class="exercise-title">Fakultät</span>
     </div>
-    <p>Berechne \(5!\).</p>
+    <p>Berechne \(7!\).</p>
     <div class="input-group">
       <label for="wg_u1">Antwort</label>
-      <input type="text" id="wg_u1" placeholder="120" autocomplete="off">
+      <input type="text" id="wg_u1" autocomplete="off">
     </div>
     <button type="button" class="btn btn-check" onclick="checkWgU1()">Überprüfen</button>
     <div class="feedback" id="fb_wg_u1"></div>
@@ -462,7 +1022,7 @@ MathJax = {
     <p>Wie groß ist \(\binom{6}{2}\)?</p>
     <div class="input-group">
       <label for="wg_u2">Antwort</label>
-      <input type="text" id="wg_u2" placeholder="15" autocomplete="off">
+      <input type="text" id="wg_u2" autocomplete="off">
     </div>
     <button type="button" class="btn btn-check" onclick="checkWgU2()">Überprüfen</button>
     <div class="feedback" id="fb_wg_u2"></div>
@@ -476,7 +1036,7 @@ MathJax = {
     <p>Fairer Würfel: Wie groß ist die Wahrscheinlichkeit für eine Augenzahl größer als 4? (Bruch oder Dezimalzahl)</p>
     <div class="input-group">
       <label for="wg_u3">Antwort</label>
-      <input type="text" id="wg_u3" placeholder="1/3" autocomplete="off">
+      <input type="text" id="wg_u3" autocomplete="off">
     </div>
     <button type="button" class="btn btn-check" onclick="checkWgU3()">Überprüfen</button>
     <div class="feedback" id="fb_wg_u3"></div>
@@ -490,7 +1050,7 @@ MathJax = {
     <p>Mit \(P(A)=0{,}6\), \(P(B)=0{,}4\), \(P(A\cap B)=0{,}2\): Wie groß ist \(P(A\cup B)\)?</p>
     <div class="input-group">
       <label for="wg_u4">Antwort</label>
-      <input type="text" id="wg_u4" placeholder="0,8" autocomplete="off">
+      <input type="text" id="wg_u4" autocomplete="off">
     </div>
     <button type="button" class="btn btn-check" onclick="checkWgU4()">Überprüfen</button>
     <div class="feedback" id="fb_wg_u4"></div>
@@ -504,10 +1064,52 @@ MathJax = {
     <p>5 rote, 3 blaue Kugeln — zwei Ziehungen ohne Zurücklegen. Wie groß ist \(P(\text{beide rot})\)?</p>
     <div class="input-group">
       <label for="wg_u5">Antwort</label>
-      <input type="text" id="wg_u5" placeholder="5/14 oder 0,357…" autocomplete="off">
+      <input type="text" id="wg_u5" autocomplete="off">
     </div>
     <button type="button" class="btn btn-check" onclick="checkWgU5()">Überprüfen</button>
     <div class="feedback" id="fb_wg_u5"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Übung F</span>
+      <span class="exercise-title">Roulette</span>
+    </div>
+    <p>Europäisches Roulette, Felder 0 bis 36. Wie groß ist \(P(\text{Rot oder Schwarz})\)?</p>
+    <div class="input-group">
+      <label for="wg_u6">Bruch</label>
+      <input type="text" id="wg_u6" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgU6()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_u6"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Übung G</span>
+      <span class="exercise-title">Lotto</span>
+    </div>
+    <p>Wie viele verschiedene Tipps gibt es bei „6 aus 45“?</p>
+    <div class="input-group">
+      <label for="wg_u7">Anzahl</label>
+      <input type="text" id="wg_u7" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgU7()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_u7"></div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span class="exercise-badge">Übung H</span>
+      <span class="exercise-title">Zwei Asse</span>
+    </div>
+    <p>Aus 52 Karten werden zwei ohne Zurücklegen gezogen. Wie groß ist \(P(\text{beide Asse})\)?</p>
+    <div class="input-group">
+      <label for="wg_u8">Bruch</label>
+      <input type="text" id="wg_u8" autocomplete="off">
+    </div>
+    <button type="button" class="btn btn-check" onclick="checkWgU8()">Überprüfen</button>
+    <div class="feedback" id="fb_wg_u8"></div>
   </div>
 
   <h3 style="font-family:'Patrick Hand',cursive; color:var(--blue-dark); margin-top:28px;">Abschlussquiz</h3>
@@ -527,7 +1129,7 @@ MathJax = {
   <button type="button" class="btn btn-hint" onclick="resetFinalQuiz()" style="margin-top:12px;">Quiz neu starten</button>
 
   <div class="tab-nav">
-    <button type="button" class="btn btn-prev" onclick="switchTab(5)">← Zurück</button>
+    <button type="button" class="btn btn-prev" onclick="switchTab(6)">← Zurück</button>
     <div></div>
   </div>
 </div>
