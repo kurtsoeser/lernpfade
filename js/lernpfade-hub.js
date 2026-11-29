@@ -17,16 +17,37 @@
     return span;
   }
 
+  function statusBadge(R, status) {
+    var meta = R && typeof R.statusMeta === 'function' ? R.statusMeta(status) : null;
+    if (!meta) return null;
+    var badge = el(
+      'span',
+      'lp-status-badge lp-status-badge--' + status,
+      meta.label
+    );
+    badge.title = meta.label;
+    return badge;
+  }
+
   function uberChapterPillText(uber) {
     if (!uber) return '';
     var L = uber.chapterLetter ? uber.chapterLetter + ' · ' : '';
     return L + uber.title;
   }
 
-  function makeCard(href, title, description, badges, chapterPill) {
+  function makeCard(href, title, description, badges, chapterPill, path) {
     var shell = el('div', 'hub-index-card-shell');
     var a = el('a', 'index-card hub-index-card');
     a.href = href;
+    if (path) {
+      shell.setAttribute('data-status', path.status);
+      shell.setAttribute('data-path-id', path.id);
+      shell.setAttribute(
+        'data-search',
+        [title, description, path.navLabel].join(' ').toLocaleLowerCase('de')
+      );
+      shell.classList.add('hub-index-card-shell--' + path.status);
+    }
     var head = el('div', 'hub-card-head');
     var h = el('h2', null, title);
     head.appendChild(h);
@@ -37,7 +58,18 @@
     }
     a.appendChild(head);
     a.appendChild(el('p', null, description));
-    a.appendChild(el('span', 'index-card-meta', 'Zum Lernpfad →'));
+    var history =
+      path &&
+      window.LernpfadeHistory &&
+      typeof window.LernpfadeHistory.get === 'function'
+        ? window.LernpfadeHistory.get(path.id)
+        : null;
+    var action = path && path.status === 'planned' ? 'Vorschau ansehen' : 'Zum Lernpfad →';
+    if (history && history.percent > 0 && path.status !== 'planned') {
+      action = history.percent >= 100 ? 'Erneut ansehen' : 'Bei ' + history.percent + ' % weitermachen →';
+    }
+    var actionEl = el('span', 'index-card-meta', action);
+    a.appendChild(actionEl);
     shell.appendChild(a);
     if (chapterPill && chapterPill.text) {
       var pill = el('a', 'hub-chapter-pill');
@@ -57,6 +89,17 @@
     var titleText =
       (sub.curriculumRef ? sub.curriculumRef + ' · ' : '') + sub.title;
     head.appendChild(el('h2', null, titleText));
+    var subStatus =
+      window.LernpfadeRegistry &&
+      typeof window.LernpfadeRegistry.chapterStatus === 'function'
+        ? window.LernpfadeRegistry.chapterStatus(sub)
+        : 'planned';
+    var badges = el('div', 'hub-card-badges');
+    var badge = statusBadge(window.LernpfadeRegistry, subStatus);
+    if (badge) {
+      badges.appendChild(badge);
+      head.appendChild(badges);
+    }
     a.appendChild(head);
     var teaser =
       sub.competencies && sub.competencies.length
@@ -154,6 +197,8 @@
       var it = items[i];
       var sem = R.semesterById(it.path.semesterId);
       var badges = sem ? [semesterBadge(sem)] : [];
+      var pathStatus = statusBadge(R, it.path.status);
+      if (pathStatus) badges.push(pathStatus);
       var cardTitle = it.path.cardTitle;
       if (it.path.semesterTopicCode) {
         cardTitle = it.path.semesterTopicCode + ' · ' + cardTitle;
@@ -164,7 +209,7 @@
           ? { text: uberChapterPillText(uber), chapterId: uber.id }
           : null;
       grid.appendChild(
-        makeCard(it.url, cardTitle, it.path.description, badges, pill)
+        makeCard(it.url, cardTitle, it.path.description, badges, pill, it.path)
       );
     }
     return grid;
@@ -242,13 +287,16 @@
             var path = paths[p];
             var sem = R.semesterById(path.semesterId);
             var badges = sem ? [semesterBadge(sem)] : [];
+            var pathStatus = statusBadge(R, path.status);
+            if (pathStatus) badges.push(pathStatus);
             grid.appendChild(
               makeCard(
                 R.pathUrl(sub, path),
                 path.cardTitle,
                 path.description,
                 badges,
-                ch.id ? { text: uberChapterPillText(ch), chapterId: ch.id } : null
+                ch.id ? { text: uberChapterPillText(ch), chapterId: ch.id } : null,
+                path
               )
             );
           }
@@ -279,13 +327,16 @@
       var pathF = pathsFlat[pf];
       var semF = R.semesterById(pathF.semesterId);
       var badgesF = semF ? [semesterBadge(semF)] : [];
+      var pathStatusF = statusBadge(R, pathF.status);
+      if (pathStatusF) badgesF.push(pathStatusF);
       gridFlat.appendChild(
         makeCard(
           R.pathUrl(ch, pathF),
           pathF.cardTitle,
           pathF.description,
           badgesF,
-          ch.id ? { text: uberChapterPillText(ch), chapterId: ch.id } : null
+          ch.id ? { text: uberChapterPillText(ch), chapterId: ch.id } : null,
+          pathF
         )
       );
     }
@@ -349,6 +400,231 @@
     chRoot.__hubActivate(m[1]);
   }
 
+  function allPathItems(R) {
+    var items = [];
+    var groups = R.getPathsGroupedBySemester();
+    groups.forEach(function (group) {
+      items = items.concat(group.items);
+    });
+    return items;
+  }
+
+  function statusCounts(items) {
+    var counts = { complete: 0, in_progress: 0, planned: 0 };
+    items.forEach(function (item) {
+      if (counts[item.path.status] != null) counts[item.path.status]++;
+    });
+    return counts;
+  }
+
+  function renderContinue(R, items) {
+    var mount = document.getElementById('hub-continue');
+    if (!mount) return;
+    var state = window.LernpfadeHistory ? window.LernpfadeHistory.read() : null;
+    var savedPath = state && state.lastPathId ? R.pathById(state.lastPathId) : null;
+    var item = savedPath
+      ? {
+          chapter: savedPath.chapter,
+          parentChapter: savedPath.parentChapter,
+          path: savedPath.path,
+          url: savedPath.url,
+          displayTitle: R.displayChapterTitle(
+            savedPath.chapter,
+            savedPath.parentChapter
+          )
+        }
+      : items.find(function (entry) {
+          return entry.path.status === 'complete';
+        });
+    if (!item) return;
+
+    var progress =
+      window.LernpfadeHistory && window.LernpfadeHistory.get(item.path.id);
+    var percent = progress ? Number(progress.percent) || 0 : 0;
+    var chapter = item.parentChapter || item.chapter;
+    var sem = R.semesterById(item.path.semesterId);
+    var status = R.statusMeta(item.path.status);
+    var title = item.path.cardTitle;
+    var intro = savedPath ? 'Weiterlernen' : 'Startempfehlung';
+
+    mount.innerHTML =
+      '<div class="hub-continue-content">' +
+        '<div class="hub-continue-kicker">' +
+          '<span>' + (sem ? sem.shortLabel : '') + '</span>' +
+          '<span class="lp-status-badge lp-status-badge--' + item.path.status + '">' +
+            (status ? status.label : '') +
+          '</span>' +
+        '</div>' +
+        '<h2 id="continue-title">' + intro + ': ' + title + '</h2>' +
+        '<p class="hub-continue-description">' +
+          item.path.description +
+        '</p>' +
+        '<div class="hub-continue-progress" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + percent + '">' +
+          '<div class="hub-continue-progress-label">' +
+            '<span>' + (percent > 0 ? percent + ' % geschafft' : 'Bereit, wenn du es bist') + '</span>' +
+            '<span>' + percent + ' %</span>' +
+          '</div>' +
+          '<div class="hub-continue-progress-track"><span style="width:' + percent + '%"></span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="hub-continue-action">' +
+        '<span class="hub-continue-chapter">' +
+          (chapter.chapterLetter ? chapter.chapterLetter + ' · ' : '') +
+          chapter.title +
+        '</span>' +
+        '<a class="hub-continue-link" href="' + item.url + '">' +
+          (percent > 0 && percent < 100 ? 'Weitermachen' : percent === 100 ? 'Erneut öffnen' : 'Lernpfad öffnen') +
+          '<span aria-hidden="true">→</span>' +
+        '</a>' +
+      '</div>';
+  }
+
+  function renderStatusControls(R, items) {
+    var counts = statusCounts(items);
+    var summary = document.getElementById('hub-status-summary');
+    var filters = document.getElementById('hub-status-filters');
+    if (!summary || !filters) return;
+    var order = ['complete', 'in_progress', 'planned'];
+    var all = [
+      '<button type="button" class="hub-filter-chip hub-filter-chip--active" data-status-filter="all" aria-pressed="true">',
+      'Alle <span>' + items.length + '</span></button>'
+    ].join('');
+    filters.innerHTML = all;
+    summary.innerHTML = '';
+    order.forEach(function (status) {
+      var meta = R.statusMeta(status);
+      var button = el('button', 'hub-status-item hub-status-item--' + status);
+      button.type = 'button';
+      button.setAttribute('data-status-filter', status);
+      button.setAttribute('aria-label', meta.label + ': ' + counts[status] + ' Lernpfade anzeigen');
+      button.innerHTML =
+        '<span class="hub-status-count">' + counts[status] + '</span>' +
+        '<span>' + meta.label + '</span>';
+      summary.appendChild(button);
+
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'hub-filter-chip';
+      chip.setAttribute('data-status-filter', status);
+      chip.setAttribute('aria-pressed', 'false');
+      chip.innerHTML = meta.label + ' <span>' + counts[status] + '</span>';
+      filters.appendChild(chip);
+    });
+  }
+
+  function normalize(value) {
+    return String(value || '').toLocaleLowerCase('de').trim();
+  }
+
+  function renderFilteredPaths(R, items, filter, query) {
+    var results = document.getElementById('hub-filter-results');
+    var explore = document.getElementById('hub-explore');
+    var count = document.getElementById('hub-results-count');
+    if (!results || !explore || !count) return;
+    var active = filter !== 'all' || query.length > 0;
+    explore.hidden = active;
+    results.hidden = !active;
+    if (!active) {
+      count.textContent = '';
+      return;
+    }
+    var matches = items.filter(function (item) {
+      var statusMatches = filter === 'all' || item.path.status === filter;
+      var haystack = normalize(
+        [
+          item.path.cardTitle,
+          item.path.navLabel,
+          item.path.description,
+          item.chapter.title,
+          item.parentChapter && item.parentChapter.title,
+          R.semesterById(item.path.semesterId).label
+        ].join(' ')
+      );
+      return statusMatches && (!query || haystack.indexOf(query) !== -1);
+    });
+    count.textContent =
+      matches.length + ' Lernpfad' + (matches.length === 1 ? '' : 'e') + ' gefunden';
+    results.innerHTML = '';
+    var heading = el('h2', 'hub-results-title');
+    heading.textContent = matches.length ? 'Passende Lernpfade' : 'Keine passenden Lernpfade';
+    results.appendChild(heading);
+    var grid = el('div', 'index-grid hub-grid hub-filter-grid');
+    matches.forEach(function (item) {
+      var sem = R.semesterById(item.path.semesterId);
+      var badges = sem ? [semesterBadge(sem)] : [];
+      badges.push(statusBadge(R, item.path.status));
+      var title = item.path.cardTitle;
+      if (item.path.semesterTopicCode) {
+        title = item.path.semesterTopicCode + ' · ' + title;
+      }
+      var chapter = item.parentChapter || item.chapter;
+      grid.appendChild(
+        makeCard(
+          item.url,
+          title,
+          item.path.description,
+          badges,
+          { text: uberChapterPillText(chapter), chapterId: chapter.id },
+          item.path
+        )
+      );
+    });
+    if (!matches.length) {
+      grid.appendChild(
+        el(
+          'p',
+          'hub-empty-hint',
+          'Versuche einen anderen Begriff oder wähle „Alle“ bei den Statusfiltern.'
+        )
+      );
+    }
+    results.appendChild(grid);
+  }
+
+  function setupDiscovery(R, items) {
+    var search = document.getElementById('hub-search');
+    var clear = document.getElementById('hub-search-clear');
+    if (!search) return;
+    var currentFilter = 'all';
+
+    function update() {
+      var query = normalize(search.value);
+      clear.hidden = !query;
+      document.querySelectorAll('[data-status-filter]').forEach(function (button) {
+        var active = button.getAttribute('data-status-filter') === currentFilter;
+        button.classList.toggle('hub-filter-chip--active', active);
+        if (button.classList.contains('hub-filter-chip')) {
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
+      renderFilteredPaths(R, items, currentFilter, query);
+    }
+
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-status-filter]');
+      if (!button) return;
+      currentFilter = button.getAttribute('data-status-filter');
+      update();
+      document.getElementById('discovery-title').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    });
+    search.addEventListener('input', update);
+    clear.addEventListener('click', function () {
+      search.value = '';
+      search.focus();
+      update();
+    });
+  }
+
+  function initDashboard(R) {
+    var items = allPathItems(R);
+    renderContinue(R, items);
+    renderStatusControls(R, items);
+    setupDiscovery(R, items);
+  }
+
   function init() {
     var R = window.LernpfadeRegistry;
     if (!R) return;
@@ -356,6 +632,7 @@
     var chRoot = document.getElementById('hub-by-chapter');
     if (semRoot) renderBySemesterTabs(semRoot, R);
     if (chRoot) renderByChapterTabs(chRoot, R);
+    initDashboard(R);
     applyChapterTabHash();
   }
 

@@ -4,19 +4,7 @@
 var TOTAL_SECTIONS = 7;
 var completedSections = new Set();
 var currentTab = 0;
-function parseNum(str) {
-  if (str == null) return NaN;
-  var s = String(str).trim().replace(/\s/g, '').replace(',', '.');
-  if (!s) return NaN;
-  // Brüche a/b
-  var m = s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
-  if (m) {
-    var den = parseFloat(m[2]);
-    if (den === 0) return NaN;
-    return parseFloat(m[1]) / den;
-  }
-  return parseFloat(s);
-}
+
 
 function approxEq(a, b, tol) {
   return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= (tol == null ? 0.02 : tol);
@@ -32,95 +20,18 @@ function normalizeEq(str) {
 }
 
 function switchTab(idx) {
-  currentTab = idx;
-  document.querySelectorAll('.tab-panel').forEach(function (p, i) {
-    p.classList.toggle('active', i === idx);
-  });
-  document.querySelectorAll('.tab-btn').forEach(function (b, i) {
-    b.classList.toggle('active', i === idx);
-  });
-  var bar = document.querySelector('.tab-bar');
-  if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (!window.LernpfadeTabs.activate(idx)) return;
 
-  if (window.MathJax && MathJax.typesetPromise) {
-    var panel = document.getElementById('panel' + idx);
-    if (panel) MathJax.typesetPromise([panel]).catch(function () {});
+
   }
-}
 
-function updateProgress() {
-  var pct = Math.round((completedSections.size / TOTAL_SECTIONS) * 100);
-  var fill = document.getElementById('progressFill');
-  var pt = document.getElementById('progressPercent');
-  var tx = document.getElementById('progressText');
-  if (fill) fill.style.width = pct + '%';
-  if (pt) pt.textContent = pct + ' %';
-  if (tx)
-    tx.textContent =
-      'Station ' + completedSections.size + ' von ' + TOTAL_SECTIONS + ' abgeschlossen';
-  document.querySelectorAll('.tab-btn').forEach(function (btn, i) {
-    btn.classList.toggle('completed-tab', completedSections.has(i + 1));
-  });
-}
 
-function markComplete(secNum) {
-  completedSections.add(secNum);
-  updateProgress();
-}
 
-function selectQuiz(el) {
-  var parent = el.closest('.quiz-options');
-  parent.querySelectorAll('.quiz-option').forEach(function (o) {
-    o.classList.remove('selected', 'correct-answer', 'wrong-answer');
-  });
-  el.classList.add('selected');
-}
 
-function checkQuizGroup(tabIdx, quizIds) {
-  var allCorrect = true;
-  quizIds.forEach(function (qid) {
-    var container = document.querySelector('[data-quiz="' + qid + '"]');
-    if (!container) return;
-    var correct = parseInt(container.dataset.correct, 10);
-    var selected = container.querySelector('.quiz-option.selected');
-    var fb = document.getElementById('fb_' + qid);
 
-    if (!selected) {
-      if (fb) {
-        fb.className = 'feedback incorrect';
-        fb.style.display = 'block';
-        fb.textContent = 'Bitte wähle eine Antwort aus.';
-      }
-      allCorrect = false;
-      return;
-    }
 
-    var idx = parseInt(selected.dataset.idx, 10);
-    container.querySelectorAll('.quiz-option').forEach(function (o) {
-      o.classList.remove('selected', 'correct-answer', 'wrong-answer');
-    });
-    if (idx === correct) {
-      selected.classList.add('correct-answer');
-      if (fb) {
-        fb.className = 'feedback correct';
-        fb.style.display = 'block';
-        fb.textContent = '\u2705 Richtig!';
-      }
-    } else {
-      selected.classList.add('wrong-answer');
-      var right = container.querySelectorAll('.quiz-option')[correct];
-      if (right) right.classList.add('correct-answer');
-      if (fb) {
-        fb.className = 'feedback incorrect';
-        fb.style.display = 'block';
-        fb.textContent = '\u274c Noch nicht — die richtige Antwort ist markiert.';
-      }
-      allCorrect = false;
-    }
-  });
 
-  if (allCorrect) markComplete(tabIdx + 1);
-}
+
 
 function setBalance(btn) {
   document.querySelectorAll('#balChoices .eq-chip').forEach(function (c) {

@@ -50,6 +50,16 @@
           b.title = sem.label;
           head.appendChild(b);
         }
+        var pathStatus = R.statusMeta && R.statusMeta(p.status);
+        if (pathStatus) {
+          var statusBadge = el(
+            'span',
+            'lp-status-badge lp-status-badge--' + p.status,
+            pathStatus.label
+          );
+          statusBadge.title = pathStatus.label;
+          head.appendChild(statusBadge);
+        }
         a.appendChild(head);
         a.appendChild(el('p', null, p.description));
         a.appendChild(el('span', 'index-card-meta', 'Zum Lernpfad →'));

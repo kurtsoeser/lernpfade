@@ -13,9 +13,7 @@ let currentFQ = 0;
 let fqAnswers = [];
 
 // ── Parsing ──
-function parseNum(str) {
-  return parseFloat(String(str).replace(',', '.').trim());
-}
+
 function parseProbability(str) {
   const x = parseNum(str);
   if (Number.isNaN(x)) return NaN;
@@ -62,13 +60,9 @@ function normalCDF(x, mu, sigma) {
 // TABS & FORTSCHRITT
 // ══════════════════════════════════════════════
 function switchTab(idx) {
-  currentTab = idx;
-  document.querySelectorAll('.tab-panel').forEach((p, i) => {
-    p.classList.toggle('active', i === idx);
-  });
-  document.querySelectorAll('.tab-btn').forEach((b, i) => {
-    b.classList.toggle('active', i === idx);
-  });
+  if (!window.LernpfadeTabs.activate(idx)) return;
+
+
   const bar = document.querySelector('.tab-bar');
   if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
@@ -81,10 +75,6 @@ function switchTab(idx) {
     setTimeout(() => initBellChart(), 80);
   }
 
-  if (window.MathJax && MathJax.typesetPromise) {
-    const panel = document.getElementById('panel' + idx);
-    if (panel) MathJax.typesetPromise([panel]).catch(function () {});
-  }
   if (idx === 2 && ruleChart) setTimeout(() => ruleChart.resize(), 60);
   if (idx === 3 && bellChart) setTimeout(() => bellChart.resize(), 60);
   if (typeof window.nvRechnerRedrawAll === 'function') {
@@ -92,77 +82,16 @@ function switchTab(idx) {
   }
 }
 
-function updateProgress() {
-  const pct = Math.round((completedSections.size / TOTAL_SECTIONS) * 100);
-  const fill = document.getElementById('progressFill');
-  const pt = document.getElementById('progressPercent');
-  const tx = document.getElementById('progressText');
-  if (fill) fill.style.width = pct + '%';
-  if (pt) pt.textContent = pct + ' %';
-  if (tx) tx.textContent = 'Station ' + completedSections.size + ' von ' + TOTAL_SECTIONS + ' abgeschlossen';
-  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
-    btn.classList.toggle('completed-tab', completedSections.has(i + 1));
-  });
-}
 
-function markComplete(secNum) {
-  completedSections.add(secNum);
-  updateProgress();
-}
+
+
 
 // ══════════════════════════════════════════════
 // QUIZ (Multiple Choice)
 // ══════════════════════════════════════════════
-function selectQuiz(el) {
-  const parent = el.closest('.quiz-options');
-  parent.querySelectorAll('.quiz-option').forEach(o => {
-    o.classList.remove('selected', 'correct-answer', 'wrong-answer');
-  });
-  el.classList.add('selected');
-}
 
-function checkQuizGroup(tabIdx, quizIds) {
-  let allCorrect = true;
-  quizIds.forEach(qid => {
-    const container = document.querySelector('[data-quiz="' + qid + '"]');
-    if (!container) return;
-    const correct = parseInt(container.dataset.correct, 10);
-    const selected = container.querySelector('.quiz-option.selected');
-    const fb = document.getElementById('fb_' + qid);
 
-    if (!selected) {
-      if (fb) {
-        fb.className = 'feedback incorrect';
-        fb.style.display = 'block';
-        fb.textContent = 'Bitte wähle eine Antwort aus.';
-      }
-      allCorrect = false;
-      return;
-    }
 
-    const idx = parseInt(selected.dataset.idx, 10);
-    if (idx === correct) {
-      container.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
-      selected.classList.add('correct-answer');
-      if (fb) {
-        fb.className = 'feedback correct';
-        fb.style.display = 'block';
-        fb.textContent = '\u2705 Richtig!';
-      }
-    } else {
-      selected.classList.add('wrong-answer');
-      container.querySelectorAll('.quiz-option')[correct].classList.add('correct-answer');
-      if (fb) {
-        fb.className = 'feedback incorrect';
-        fb.style.display = 'block';
-        fb.textContent = '\u274c Leider falsch. Die richtige Antwort ist markiert.';
-      }
-      allCorrect = false;
-    }
-  });
-
-  if (allCorrect) markComplete(tabIdx + 1);
-}
 
 // ══════════════════════════════════════════════
 // CHART: 68–95–99,7 (Regel)

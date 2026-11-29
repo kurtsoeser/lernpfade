@@ -1,0 +1,40 @@
+.lp-status-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+}
+
+.lp-status-badge--complete {
+  color: #146c3a;
+  background: #e8f7ee;
+  border-color: #a7dfba;
+}
+
+.lp-status-badge--in_progress {
+  color: #8a5a00;
+  background: #fff4ce;
+  border-color: #edcf76;
+}
+
+.lp-status-badge--planned {
+  color: #5d6d7e;
+  background: #eef2f6;
+  border-color: #cfd7df;
+}
+
+.lp-nav-status {
+  float: right;
+  margin-left: 8px;
+}
+
+.lp-hero-status {
+  margin-left: 8px;
+  vertical-align: middle;
+}

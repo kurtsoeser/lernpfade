@@ -5,9 +5,7 @@
 (function () {
   'use strict';
 
-  function parseNum(str) {
-    return parseFloat(String(str).replace(',', '.').trim());
-  }
+
 
   function fmtDe(x, digits) {
     if (x === null || x === undefined || !isFinite(x)) return '—';
