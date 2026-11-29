@@ -37,6 +37,17 @@
           (sub.curriculumRef ? sub.curriculumRef + ' · ' : '') + sub.title
         )
       );
+      var status = R.chapterStatus(sub);
+      var statusMeta = R.statusMeta(status);
+      if (statusMeta) {
+        var statusBadge = el(
+          'span',
+          'lp-status-badge lp-status-badge--' + status,
+          statusMeta.label
+        );
+        statusBadge.title = statusMeta.label;
+        head.appendChild(statusBadge);
+      }
       card.appendChild(head);
       var teaser =
         sub.competencies && sub.competencies.length

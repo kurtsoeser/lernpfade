@@ -47,6 +47,19 @@
     return out || '../';
   }
 
+  function statusBadgeHtml(R, status) {
+    if (!R || typeof R.statusMeta !== 'function' || !status) return '';
+    var meta = R.statusMeta(status);
+    if (!meta) return '';
+    return (
+      '<span class="lp-status-badge lp-status-badge--' +
+      escapeHtml(status) +
+      ' lp-nav-status">' +
+      escapeHtml(meta.label) +
+      '</span>'
+    );
+  }
+
   function getLinks() {
     var R = window.LernpfadeRegistry;
     var folder =
@@ -129,6 +142,7 @@
             aria +
             '>' +
             escapeHtml(label) +
+            statusBadgeHtml(R, it.path.status) +
             '</a></li>';
         }
         html += '</ul></div>';
@@ -139,7 +153,7 @@
     return html;
   }
 
-  function buildLocalChapterDetails(LINKS, current) {
+  function buildLocalChapterDetails(R, LINKS, current) {
     if (!LINKS || LINKS.length < 2) return '';
     var html =
       '<details class="lp-nav-dd lp-nav-dd--local">' +
@@ -158,10 +172,34 @@
         aria +
         '>' +
         escapeHtml(L.label) +
+        statusBadgeHtml(R, L.status) +
         '</a>';
     }
     html += '</div></details>';
     return html;
+  }
+
+  function injectPageStatus(R, pathId) {
+    if (!R || !pathId || typeof R.pathById !== 'function') return;
+    if (document.querySelector('.lp-hero-status')) return;
+    var item = R.pathById(pathId);
+    if (!item || !item.path || !item.path.status) return;
+    document.body.setAttribute('data-content-status', item.path.status);
+    var meta = typeof R.statusMeta === 'function' ? R.statusMeta(item.path.status) : null;
+    if (!meta) return;
+    var hero = document.querySelector('.hero');
+    if (!hero) return;
+    var badge = document.createElement('span');
+    badge.className =
+      'lp-status-badge lp-hero-status lp-status-badge--' + item.path.status;
+    badge.textContent = meta.label;
+    badge.title = 'Inhaltsstatus: ' + meta.label;
+    var semesterBadge = hero.querySelector('.badge');
+    if (semesterBadge && semesterBadge.parentNode === hero) {
+      semesterBadge.insertAdjacentElement('afterend', badge);
+    } else {
+      hero.appendChild(badge);
+    }
   }
 
   function wireDetailsNav(nav) {
@@ -173,6 +211,7 @@
         for (var i = 0; i < others.length; i++) {
           if (others[i] !== t) others[i].removeAttribute('open');
         }
+
       }
     });
 
@@ -204,8 +243,8 @@
       '<span class="lernpfade-site-nav-title">Lernpfade</span>' +
       '<a class="lp-nav-hub" href="' +
       escapeHtml(hubHref) +
-      '">Gesamtübersicht</a>' +
-      buildLocalChapterDetails(LINKS, current) +
+      '">← Gesamtübersicht</a>' +
+      buildLocalChapterDetails(R, LINKS, current) +
       '<details class="lp-nav-dd lp-nav-dd--global">' +
       '<summary>Alle Lernpfade</summary>' +
       '<div class="lp-nav-dd-panel lp-nav-dd-panel--global">' +
@@ -222,6 +261,9 @@
     if (document.querySelector('.lernpfade-site-nav')) return;
 
     var current = document.body.getAttribute('data-current-page') || '';
+    if (window.LernpfadeHistory && current && current !== 'index') {
+      window.LernpfadeHistory.visit(current);
+    }
     var LINKS = getLinks();
     var pageType = document.body.getAttribute('data-page-type');
     var progress = document.querySelector('.progress-bar-container');
@@ -262,6 +304,7 @@
     ) {
       window.LernpfadeRegistry.injectChapterLetterBadge();
     }
+    injectPageStatus(window.LernpfadeRegistry, current);
   }
 
   if (document.readyState === 'loading') {

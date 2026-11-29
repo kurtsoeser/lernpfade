@@ -28,6 +28,12 @@
     { id: 's8', label: '8. Semester', shortLabel: '8. Sem.', hubOrder: 60 }
   ];
 
+  var statuses = {
+    complete: { label: 'Vollständig', className: 'complete' },
+    in_progress: { label: 'In Arbeit', className: 'in_progress' },
+    planned: { label: 'Geplant', className: 'planned' }
+  };
+
   var chapters = [
     {
       id: 'semester3',
@@ -54,6 +60,7 @@
               navLabel: '01 Grundlagen der Mathematik',
               cardTitle: 'Grundlagen der Mathematik',
               semesterTopicCode: '01',
+              status: 'complete',
               description:
                 'Zahlenmengen ℕ, ℤ, ℚ, ℝ auf der Zahlengeraden; Symbole ∈, ⊂; interaktive Veranschaulichung und Abschlussquiz.',
               semesterId: 's3',
@@ -79,6 +86,7 @@
               navLabel: '02 Die 4 Grundrechnungsarten',
               cardTitle: 'Die 4 Grundrechnungsarten',
               semesterTopicCode: '02',
+              status: 'complete',
               description:
                 'Grundrechenarten in ℕ–ℝ, Reihenfolge und Vorzeichen; kaufmännisches Runden, Abschätzen, Übungen und Quiz.',
               semesterId: 's3',
@@ -102,6 +110,7 @@
               navLabel: '03 Rechnen mit Prozenten',
               cardTitle: 'Rechnen mit Prozenten',
               semesterTopicCode: '03',
+              status: 'complete',
               description:
                 'Prozent und Promille mit Live-Balken, 100er-Raster und Preisschild; G/W/p, Faktoren, Zuordnungen, Kontext und Abschlussquiz.',
               semesterId: 's3',
@@ -126,6 +135,7 @@
               navLabel: '04 Maßeinheiten',
               cardTitle: 'Maßeinheiten',
               semesterTopicCode: '04',
+              status: 'complete',
               description:
                 'Längen, Flächen, Raum-/Hohlmaße, Zeit, Masse: interaktive Leitern, Zuordnungen, Selbstkontroll-Trainer, Notebook-Kontext, Tempo km/h↔m/s und Abschlussquiz.',
               semesterId: 's3',
@@ -150,6 +160,7 @@
               navLabel: '05 Potenzen',
               cardTitle: 'Potenzen',
               semesterTopicCode: '05',
+              status: 'complete',
               description:
                 'Potenzregeln, Quadrat/Kubus-Visuals, rationale Exponenten mit Würfel-Einstieg, Umwandlung Potenz↔Wurzel, Holzbretter-SRDP und Abschlussquiz.',
               semesterId: 's3',
@@ -173,6 +184,7 @@
               navLabel: '06 Gleitkommadarstellung',
               cardTitle: 'Gleitkommadarstellung',
               semesterTopicCode: '06',
+              status: 'complete',
               description:
                 'Googol & Zehnerpotenzen, Fest↔Gleitkomma, Vorsilben, Rechnen, SRDP und Größenordnungen.',
               semesterId: 's3',
@@ -197,6 +209,7 @@
               navLabel: '07 Terme',
               cardTitle: 'Terme',
               semesterTopicCode: '07',
+              status: 'complete',
               description:
                 'Pakete/Volumen, Zahlenspielereien, Pyramidenzahlen, Distributivgesetz, Klammern, binomische Formeln mit Visuals, Sortier- und Zuordnungsübungen sowie Abschlussquiz.',
               semesterId: 's3',
@@ -221,6 +234,7 @@
               navLabel: '08 Formeln',
               cardTitle: 'Formeln',
               semesterTopicCode: '08',
+              status: 'planned',
               description:
                 'Mehrere Variablen, Umstellen, Abhängigkeiten deuten; Formeln mit rationalen Potenzen — Inhalt wird ergänzt.',
               semesterId: 's3',
@@ -246,6 +260,7 @@
               navLabel: '09a Lineare Gleichungen — Theorie',
               cardTitle: 'Theorie / Grundlagen',
               semesterTopicCode: '09a',
+              status: 'complete',
               description:
                 'Grundform ax=b, Äquivalenzumformungen, Lösungsmenge, Algebra-Training, Z 4.3 und Text→Gleichung — interaktiv mit Tipps, Matching und Quiz.',
               semesterId: 's3',
@@ -257,6 +272,7 @@
               navLabel: '09b Lineare Gleichungen — Anwendungen',
               cardTitle: 'Anwendungen (Prozent, Mischung, Bewegung)',
               semesterTopicCode: '09b',
+              status: 'complete',
               description:
                 'Prozentgleichungen, Mischungstabelle, Bewegungsdiagramme, gestaffelte Lösungshinweise und SRDP-Karten — mit Eingabeprüfung und Abschlussquiz.',
               semesterId: 's3',
@@ -292,6 +308,7 @@
               navLabel: '03 Lineare Gleichungssysteme',
               cardTitle: 'Lineare Gleichungssysteme',
               semesterTopicCode: '03',
+              status: 'planned',
               description:
                 'Geraden, Schnittpunkt, Einsetz-, Gleichsetz- und Additionsverfahren — inhaltlich und rechnerisch. Inhalt wird ergänzt.',
               semesterId: 's4',
@@ -317,6 +334,7 @@
               navLabel: '04 Anwendungsaufgaben linearer Gleichungssysteme',
               cardTitle: 'Anwendungsaufgaben linearer Gleichungssysteme',
               semesterTopicCode: '04',
+              status: 'planned',
               description:
                 'Prozent und Bewegung, Grafik und Argumentation; Systeme mit mehreren Unbekannten mit Technologie. Inhalt wird ergänzt.',
               semesterId: 's4',
@@ -341,6 +359,7 @@
               navLabel: '06 Quadratische Gleichungen',
               cardTitle: 'Quadratische Gleichungen*',
               semesterTopicCode: '06',
+              status: 'planned',
               description:
                 'Lösungsmethoden, Grundmenge ℝ, Deutung und Dokumentation — Inhalt wird ergänzt.',
               semesterId: 's4',
@@ -364,6 +383,7 @@
           navLabel: '07 Matrizen',
           cardTitle: 'Matrizen',
           semesterTopicCode: '07',
+          status: 'planned',
           description:
             'Matrizendarstellung und Elemente; Addition, Subtraktion, Multiplikation und Inverse mit Technologie; Anwendungen inkl. Gozintographen. Inhalt wird ergänzt.',
           semesterId: 's4',
@@ -384,6 +404,7 @@
           navLabel: '08 Trigonometrie',
           cardTitle: 'Trigonometrie',
           semesterTopicCode: '08',
+          status: 'planned',
           description:
             'Sinus, Cosinus und Tangens im rechtwinkligen Dreieck; Altgrad und Bogenmaß; Einheitskreis und grafische Darstellung — Inhalt wird ergänzt.',
           semesterId: 's4',
@@ -416,6 +437,7 @@
               navLabel: '01 Funktionen - Grundlagen',
               cardTitle: 'Funktionen - Grundlagen',
               semesterTopicCode: '01',
+              status: 'planned',
               description:
                 'Funktionsbegriff, Zuordnung, Darstellung im Koordinatensystem; Modellbildung. Inhalt wird ergänzt.',
               semesterId: 's4',
@@ -442,6 +464,7 @@
               navLabel: '02 Lineare Funktionen',
               cardTitle: 'Lineare Funktionen',
               semesterTopicCode: '02',
+              status: 'planned',
               description:
                 'Parameter, Darstellungsweisen, Umkehrfunktion, Wirtschaftsmodelle (Kosten, Erlös, Gewinn, Break-even). Inhalt wird ergänzt.',
               semesterId: 's4',
@@ -468,6 +491,7 @@
               navLabel: '05 Quadratische Funktionen',
               cardTitle: 'Quadratische Funktionen',
               semesterTopicCode: '05',
+              status: 'planned',
               description:
                 'Normalparabel, Scheitel, Koeffizienten, Aufstellen aus Punkten; Nullstellen, Wirtschaftskontext. Inhalt wird ergänzt.',
               semesterId: 's4',
@@ -497,6 +521,7 @@
               navLabel: '04 Exponential- und Logarithmusrechnung/-funktion',
               cardTitle: 'Exponential- und Logarithmusrechnung/-funktion',
               semesterTopicCode: '04',
+              status: 'planned',
               description:
                 'Logarithmusbegriff und Rechengesetze, Exponential- und Logarithmusfunktion inkl. Umkehrfunktion, Grafik, lösen von Exponentialgleichungen — auch mit Technologie. Inhalt wird ergänzt.',
               semesterId: 's5',
@@ -531,6 +556,7 @@
               navLabel: '01 Zins- und Zinseszinsrechnung',
               cardTitle: 'Zins- und Zinseszinsrechnung',
               semesterTopicCode: '01',
+              status: 'planned',
               description:
                 'Einfache und dekursive Verzinsung, Zinseszins (ganz/unterjährig), stetige Verzinsung — beschreiben und in Kontextaufgaben anwenden. Inhalt wird ergänzt.',
               semesterId: 's5',
@@ -558,6 +584,7 @@
               navLabel: '02 Rentenrechnung',
               cardTitle: 'Rentenrechnung',
               semesterTopicCode: '02',
+              status: 'planned',
               description:
                 'Geometrische Reihen, Rentengrößen, Effektivzins, Zahlungsströme grafisch, Umwandlungen und Konvertierungen — mit Technologie. Inhalt wird ergänzt.',
               semesterId: 's5',
@@ -581,6 +608,7 @@
               navLabel: '03 Tilgungspläne',
               cardTitle: 'Tilgungspläne',
               semesterTopicCode: '03',
+              status: 'planned',
               description:
                 'Annuitätenschuld und Anwendung in Aufgaben — inhaltlich und rechnerisch. Inhalt wird ergänzt.',
               semesterId: 's5',
@@ -601,8 +629,9 @@
               navLabel: '01 Dynamische Investitionsrechnung',
               cardTitle: 'Dynamische Investitionsrechnung',
               semesterTopicCode: '01',
+              status: 'complete',
               description:
-                'Kapitalwertmethode, interner Zinssatz und modifizierter interner Zinssatz — Methoden beschreiben, Investitionsanalysen durchführen und Investitionen bewerten. Inhalt wird ergänzt.',
+                'Kapitalwertmethode, interner Zinssatz und modifizierter interner Zinssatz — Methoden beschreiben, Investitionsanalysen durchführen und Investitionen bewerten.',
               semesterId: 's7',
               order: 10
             }
@@ -621,6 +650,7 @@
               navLabel: '02 Kurs- und Rentabilitätsrechnung',
               cardTitle: 'Kurs- und Rentabilitätsrechnung',
               semesterTopicCode: '02',
+              status: 'in_progress',
               description:
                 'Begriffe erklären und argumentativ nutzen; Rendite, Barwert sowie Kauf- und Verkaufspreis am Kuponzahlungstag (jährliche Kuponzahlung, festverzinsliche Werte) berechnen und deuten. Inhalt wird ergänzt.',
               semesterId: 's7',
@@ -654,6 +684,7 @@
               navLabel: '05 Lineare Wachstums- und Abnahmeprozesse',
               cardTitle: 'Lineare Wachstums- und Abnahmeprozesse',
               semesterTopicCode: '05',
+              status: 'planned',
               description:
                 'Stetige lineare Modelle, Rechnen, Darstellung und Deutung im Kontext. Inhalt wird ergänzt.',
               semesterId: 's5',
@@ -679,6 +710,7 @@
               navLabel: '06 Exponentielle Wachstums- und Abnahmeprozesse',
               cardTitle: 'Exponentielle Wachstums- und Abnahmeprozesse',
               semesterTopicCode: '06',
+              status: 'planned',
               description:
                 'Exponentielle Modelle, Parameter deuten, stetige Modelle und Anwendungen. Inhalt wird ergänzt.',
               semesterId: 's5',
@@ -702,6 +734,7 @@
               navLabel: '07 Beschränktes Wachstum- und Abnahmeprozesse',
               cardTitle: 'Beschränktes Wachstum- und Abnahmeprozesse',
               semesterTopicCode: '07',
+              status: 'planned',
               description:
                 'Beschränkte Wachstumsmodelle — Darstellung, Rechnen und Kontextdeutung. Inhalt wird ergänzt.',
               semesterId: 's5',
@@ -725,6 +758,7 @@
               navLabel: '08 Logistisches Wachstum',
               cardTitle: 'Logistisches Wachstum',
               semesterTopicCode: '08',
+              status: 'planned',
               description:
                 'Logistisches Modell: Aufstellen, rechnen, grafisch darstellen und deuten. Inhalt wird ergänzt.',
               semesterId: 's5',
@@ -748,6 +782,7 @@
           navLabel: '01 Grundlagen Differenzialrechnung',
           cardTitle: 'Grundlagen Differenzialrechnung',
           semesterTopicCode: '01',
+          status: 'in_progress',
           description:
             'Grenzwert und Stetigkeit, Differenzenquotient mit Interpretation; Zusammenhang Differenzen- und Differenzialquotient, mittlere und lokale Änderungsraten, Sekanten- und Tangentensteigung.',
           semesterId: 's6',
@@ -759,6 +794,7 @@
           navLabel: '02 Ableitungen + Funktionsbetrachtungen',
           cardTitle: 'Differenzialrechnung: Ableitungen + Funktionsbetrachtungen',
           semesterTopicCode: '02',
+          status: 'in_progress',
           description:
             'Ableitungsfunktion grafisch, Ableitungsregeln (u. a. Summe, Faktor, Kette, Produkt, Quotient), e^x und ln, Monotonie und Krümmung.',
           semesterId: 's6',
@@ -770,6 +806,7 @@
           navLabel: '03 Kosten- und Preistheorie',
           cardTitle: 'Kosten- und Preistheorie',
           semesterTopicCode: '03',
+          status: 'complete',
           description:
             'Nachfrage- und Angebotsfunktionen, Gleichgewicht, Elastizitäten, Kostenverläufe, ertragsgesetzliche Kostenfunktion 3. Grades, typische Begriffe und Grenzfunktionen.',
           semesterId: 's6',
@@ -781,6 +818,7 @@
           navLabel: '04A Optimierungsprozesse - Teil A',
           cardTitle: 'Optimierungsprozesse - Teil A',
           semesterTopicCode: '04A',
+          status: 'complete',
           description:
             'Optimierung unter Nebenbedingungen: Haupt-/Nebenbedingung, Zielfunktion, Extremwerte und Modellierung mit DIN-A4-Schachtel sowie Standardmustern.',
           semesterId: 's6',
@@ -792,6 +830,7 @@
           navLabel: '04B Optimierungsprozesse - Teil B',
           cardTitle: 'Optimierungsprozesse - Teil B',
           semesterTopicCode: '04B',
+          status: 'complete',
           description:
             'Methode der kleinsten Quadrate: Regression, Residuen, Bestimmtheitsmaß und bewusste Bewertung der Modellgüte mit Technologieeinsatz.',
           semesterId: 's6',
@@ -803,6 +842,7 @@
           navLabel: '05 Integralrechnung',
           cardTitle: 'Integralrechnung',
           semesterTopicCode: '05',
+          status: 'in_progress',
           description:
             'Bestimmtes Integral intuitiv, Stammfunktion und unbestimmtes Integral, Integrationsregeln, Flächeninhalt, wirtschaftliche Anwendungen inkl. Grenzfunktionen und Zahlungsströme.',
           semesterId: 's6',
@@ -834,6 +874,7 @@
               navLabel: '03 Grundlagen der Statistik',
               cardTitle: 'Grundlagen der Statistik',
               semesterTopicCode: '03',
+              status: 'complete',
               description:
                 'Fünf-Schritte-Modell der Datenanalyse, Skalenniveaus, absolute und relative Häufigkeiten, sinnvolle Diagramme und problembezogene Begründung — mit Übungen und Abschlussquiz.',
               semesterId: 's7',
@@ -861,6 +902,7 @@
               navLabel: '04 Beschreibende Statistik',
               cardTitle: 'Beschreibende Statistik',
               semesterTopicCode: '04',
+              status: 'complete',
               description:
                 'Interaktive Labs: Zentralmaße live, Häufigkeitstabellen, Streuungsvergleich, Boxplot-Builder, Korrelation (Streudiagramm + Einschätz-Übung), Lorenz/Gini — plus GeoGebra, AT-Kontext und Abschlussquiz.',
               semesterId: 's7',
@@ -884,6 +926,7 @@
           cardTitle: 'Einleitung Wahrscheinlichkeit',
           semesterTopicCode: '05',
           chapterNavOrder: 10,
+          status: 'complete',
           description:
             'Fakultät und Binomialkoeffizient, Laplace und relative Häufigkeit, Additions- und Multiplikationsregel, bedingte Wahrscheinlichkeit — Einstieg mit Rechnern und Übungen.',
           semesterId: 's7',
@@ -896,6 +939,7 @@
           cardTitle: 'Wahrscheinlichkeitsverteilungen',
           semesterTopicCode: '01',
           chapterNavOrder: 20,
+          status: 'complete',
           description:
             'Diskret und stetig, PMF und PDF, Verteilungsfunktion, Erwartungswert, Varianz und Standardabweichung — interaktiv mit Beispielen und Quiz.',
           semesterId: 's8',
@@ -908,6 +952,7 @@
           cardTitle: 'Binomialverteilung',
           semesterTopicCode: '02',
           chapterNavOrder: 30,
+          status: 'complete',
           description:
             'Modell Bin(n, p): Voraussetzungen, PMF und CDF, Kennzahlen, Sales-Beispiel und interaktives Balkendiagramm mit Übungen.',
           semesterId: 's8',
@@ -920,6 +965,7 @@
           cardTitle: 'Normalverteilung',
           semesterTopicCode: '03',
           chapterNavOrder: 40,
+          status: 'complete',
           description:
             'Glockenkurve, Begriffe (μ, σ, Dichte), Faustregel 68–95–99,7, Standardisierung und Anwendungen mit Übungen.',
           semesterId: 's8',
@@ -932,6 +978,7 @@
           cardTitle: 'Approximation der BV durch NV',
           semesterTopicCode: '04',
           chapterNavOrder: 50,
+          status: 'complete',
           description:
             'Von der Binomialverteilung zur Normalverteilung: Faustregeln, Stetigkeitskorrektur, GeoGebra und Aufgaben zur Näherung.',
           semesterId: 's8',
@@ -1007,9 +1054,47 @@
     });
     for (var i = 0; i < sorted.length; i++) {
       var p = sorted[i];
-      links.push({ id: p.id, href: p.href, label: p.navLabel });
+      links.push({ id: p.id, href: p.href, label: p.navLabel, status: p.status });
     }
     return links;
+  }
+
+  function statusMeta(status) {
+    return statuses[status] || null;
+  }
+
+  function pathById(pathId) {
+    var found = null;
+    eachLeafChapter(function (leaf, parent) {
+      if (found || !leaf.paths) return;
+      for (var i = 0; i < leaf.paths.length; i++) {
+        if (leaf.paths[i].id !== pathId) continue;
+        found = {
+          chapter: leaf,
+          parentChapter: parent,
+          path: leaf.paths[i],
+          url: pathUrl(leaf, leaf.paths[i])
+        };
+        break;
+      }
+    });
+    return found;
+  }
+
+  function chapterStatus(chapter) {
+    var paths = chapter && chapter.paths;
+    if (!paths || !paths.length) return 'planned';
+    var allComplete = true;
+    var hasStarted = false;
+    for (var i = 0; i < paths.length; i++) {
+      if (paths[i].status === 'in_progress') hasStarted = true;
+      if (paths[i].status !== 'complete') allComplete = false;
+    }
+    if (allComplete) return 'complete';
+    if (hasStarted || paths.some(function (path) { return path.status === 'complete'; })) {
+      return 'in_progress';
+    }
+    return 'planned';
   }
 
   function pathUrl(chapter, pathEntry) {
@@ -1112,10 +1197,14 @@
   window.LernpfadeRegistry = {
     semesters: semesters,
     chapters: chapters,
+    statuses: statuses,
     semesterById: semesterById,
     chapterById: chapterById,
     chapterByPathSegment: chapterByPathSegment,
     getNavLinksForPathSegment: getNavLinksForPathSegment,
+    pathById: pathById,
+    statusMeta: statusMeta,
+    chapterStatus: chapterStatus,
     getPathsGroupedBySemester: getPathsGroupedBySemester,
     getChaptersForHub: getChaptersForHub,
     getParentChapter: getParentChapter,

@@ -50,12 +50,7 @@ var TO_BASE = {
   ms: 0.001
 };
 
-function parseNum(str) {
-  if (str == null) return NaN;
-  var s = String(str).trim().replace(/\s/g, '').replace(',', '.');
-  if (!s) return NaN;
-  return parseFloat(s);
-}
+
 
 function approxEq(a, b, tol) {
   if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
@@ -78,93 +73,17 @@ function convertValue(value, fromUnit, toUnit) {
 }
 
 function switchTab(idx) {
-  currentTab = idx;
-  document.querySelectorAll('.tab-panel').forEach(function (p, i) {
-    p.classList.toggle('active', i === idx);
-  });
-  document.querySelectorAll('.tab-btn').forEach(function (b, i) {
-    b.classList.toggle('active', i === idx);
-  });
-  var bar = document.querySelector('.tab-bar');
-  if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  if (window.MathJax && MathJax.typesetPromise) {
-    var panel = document.getElementById('panel' + idx);
-    if (panel) MathJax.typesetPromise([panel]).catch(function () {});
+  if (!window.LernpfadeTabs.activate(idx)) return;
+
   }
-}
 
-function updateProgress() {
-  var pct = Math.round((completedSections.size / TOTAL_SECTIONS) * 100);
-  var fill = document.getElementById('progressFill');
-  var pt = document.getElementById('progressPercent');
-  var tx = document.getElementById('progressText');
-  if (fill) fill.style.width = pct + '%';
-  if (pt) pt.textContent = pct + ' %';
-  if (tx)
-    tx.textContent =
-      'Station ' + completedSections.size + ' von ' + TOTAL_SECTIONS + ' abgeschlossen';
-  document.querySelectorAll('.tab-btn').forEach(function (btn, i) {
-    btn.classList.toggle('completed-tab', completedSections.has(i + 1));
-  });
-}
 
-function markComplete(secNum) {
-  completedSections.add(secNum);
-  updateProgress();
-}
 
-function selectQuiz(el) {
-  var parent = el.closest('.quiz-options');
-  parent.querySelectorAll('.quiz-option').forEach(function (o) {
-    o.classList.remove('selected', 'correct-answer', 'wrong-answer');
-  });
-  el.classList.add('selected');
-}
 
-function checkQuizGroup(tabIdx, quizIds) {
-  var allCorrect = true;
-  quizIds.forEach(function (qid) {
-    var container = document.querySelector('[data-quiz="' + qid + '"]');
-    if (!container) return;
-    var correct = parseInt(container.dataset.correct, 10);
-    var selected = container.querySelector('.quiz-option.selected');
-    var fb = document.getElementById('fb_' + qid);
 
-    if (!selected) {
-      if (fb) {
-        fb.className = 'feedback incorrect';
-        fb.style.display = 'block';
-        fb.textContent = 'Bitte wähle eine Antwort aus.';
-      }
-      allCorrect = false;
-      return;
-    }
 
-    var idx = parseInt(selected.dataset.idx, 10);
-    if (idx === correct) {
-      container.querySelectorAll('.quiz-option').forEach(function (o) {
-        o.classList.remove('selected');
-      });
-      selected.classList.add('correct-answer');
-      if (fb) {
-        fb.className = 'feedback correct';
-        fb.style.display = 'block';
-        fb.textContent = '\u2705 Richtig!';
-      }
-    } else {
-      selected.classList.add('wrong-answer');
-      container.querySelectorAll('.quiz-option')[correct].classList.add('correct-answer');
-      if (fb) {
-        fb.className = 'feedback incorrect';
-        fb.style.display = 'block';
-        fb.textContent = '\u274c Leider falsch. Die richtige Antwort ist markiert.';
-      }
-      allCorrect = false;
-    }
-  });
 
-  if (allCorrect) markComplete(tabIdx + 1);
-}
+
 
 /* ---------- Leitern ---------- */
 function buildLadder(containerId, units, infoId, key) {

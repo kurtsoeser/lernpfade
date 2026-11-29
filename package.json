@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "check:lernpfade": "node scripts/check-lernpfade-consistency.cjs",
     "preview": "vite preview"
   },
   "devDependencies": {

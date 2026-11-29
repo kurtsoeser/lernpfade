@@ -6,36 +6,91 @@
 <title>Lernpfade · Mathematik · HAK Steyr Abendschule</title>
 <link rel="stylesheet" href="css/lernpfade-hub.css">
 <script src="js/lernpfade-registry.js"></script>
+<script src="shared/js/lernpfade-history.js"></script>
 <script src="js/lernpfade-hub.js" defer></script>
 </head>
 <body class="hub-root">
 
-<div class="hub-container">
+<a class="hub-skip-link" href="#dashboard-main">Direkt zum Lern-Dashboard</a>
 
-<header class="hub-hero">
-  <h1>Lernpfade Mathematik</h1>
-  <p class="hub-subtitle">HAK Steyr Abendschule — Übersicht in Tabs nach Semester und nach Kapitel. Materialien sind interaktiv und zum Selbststudium gedacht.</p>
-  <span class="hub-badge">Gesamtübersicht</span>
+<div class="hub-page-backdrop" aria-hidden="true">
+  <span>∫</span><span>ƒ(x)</span><span>Σ</span><span>π</span>
+</div>
+
+<main id="dashboard-main" class="hub-container">
+
+<header class="hub-hero dashboard-hero">
+  <div class="hub-hero-copy">
+    <h1>Dein nächster Lernschritt.</h1>
+    <p class="hub-subtitle">HAK Steyr Abendschule · Mathematik — interaktive Lernpfade für Matura und Unterricht. Direkt weitermachen oder gezielt finden, was du brauchst.</p>
+  </div>
+  <a class="hub-hero-link" href="#hub-explore">
+    Lernpfade entdecken
+    <span aria-hidden="true">↓</span>
+  </a>
 </header>
 
 <nav class="hub-toc" aria-label="Sprungmarken">
   <a href="kompetenzen-matura-teil-a.html">Kompetenzen (Teil&nbsp;A + HAK&nbsp;W2)</a>
-  <a href="#nach-semester">Zu Semester-Tabs</a>
-  <a href="#nach-kapitel">Zu Kapitel-Tabs</a>
+  <a href="#nach-semester">Nach Semester</a>
+  <a href="#nach-kapitel">Nach Kapitel</a>
 </nav>
 
-<h2 id="nach-semester" class="hub-region-title">Nach Semester</h2>
-<div id="hub-by-semester"></div>
+<section class="hub-continue" id="hub-continue" aria-labelledby="continue-title"></section>
 
-<h2 id="nach-kapitel" class="hub-region-title">Nach Kapitel</h2>
-<div id="hub-by-chapter"></div>
+<section class="hub-status-section" aria-labelledby="status-title">
+  <div class="hub-section-heading">
+    <div>
+      <h2 id="status-title">Der Lernraum auf einen Blick</h2>
+      <p>Was sofort nutzbar ist, woran gerade gearbeitet wird und was geplant ist.</p>
+    </div>
+    <div id="hub-status-summary" class="hub-status-summary"></div>
+  </div>
+</section>
+
+<section class="hub-discovery" aria-labelledby="discovery-title">
+  <div class="hub-discovery-heading">
+    <div>
+      <h2 id="discovery-title">Was möchtest du lernen?</h2>
+      <p id="hub-results-description">Suche über alle Lernpfade oder wechsle den Status.</p>
+    </div>
+    <div class="hub-search-wrap">
+      <label class="sr-only" for="hub-search">Lernpfade durchsuchen</label>
+      <span class="hub-search-icon" aria-hidden="true"></span>
+      <input id="hub-search" type="search" placeholder="z. B. Potenzen, Statistik, Investition …" autocomplete="off">
+      <button id="hub-search-clear" class="hub-search-clear" type="button" aria-label="Suche leeren" hidden>×</button>
+    </div>
+  </div>
+  <div id="hub-status-filters" class="hub-status-filters" aria-label="Lernpfade nach Status filtern"></div>
+  <p id="hub-results-count" class="hub-results-count" role="status" aria-live="polite"></p>
+</section>
+
+<div id="hub-filter-results" class="hub-filter-results" hidden></div>
+
+<div id="hub-explore" class="hub-explore">
+  <section aria-labelledby="nach-semester">
+    <div class="hub-region-heading">
+      <h2 id="nach-semester" class="hub-region-title">Nach Semester</h2>
+      <p>Der Lehrplanpfad, in der Reihenfolge deines Studiums.</p>
+    </div>
+    <div id="hub-by-semester"></div>
+  </section>
+
+  <section aria-labelledby="nach-kapitel">
+    <div class="hub-region-heading">
+      <h2 id="nach-kapitel" class="hub-region-title">Nach Kapitel</h2>
+      <p>Direkter Einstieg in Themen, Kompetenzen und fachliche Zusammenhänge.</p>
+    </div>
+    <div id="hub-by-chapter"></div>
+  </section>
+</div>
 
 <footer class="hub-footer">
   HAK Steyr Abendschule · Mathematik<br>
   <a href="https://www.kurtrocks.com" target="_blank" rel="noopener noreferrer">by kurtrocks</a>
 </footer>
 
-</div>
+</main>
 
 </body>
 </html>

@@ -1,6 +1,4 @@
-function parseNum(str) {
-  return parseFloat(str.replace(',', '.').trim());
-}
+
 /** Dezimalzahl (0,81) oder Prozent (81,3) → Wahrscheinlichkeit in [0, 1] */
 function parseProbability(str) {
   const x = parseNum(str);
